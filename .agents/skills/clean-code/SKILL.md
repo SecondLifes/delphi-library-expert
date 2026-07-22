@@ -147,3 +147,10 @@ LButton := TButton.Create(Self); //Self frees automatically
 | ✅ **Memory safe?** | Objects released correctly? |
 
 > 🔴 **Rule:** If ANY check fails, correct it before finishing.
+
+## references/
+
+- `numeric-locale.md` — `StrToFloat`/`StrToCurr` and the locale decimal
+  separator: the silent "comma vs dot" zero-default bug (Turkish locale
+  uses decimal comma!), explicit `TFormatSettings`, Invariant for
+  machine-facing formats (JSON/SQL/CSV).

@@ -22,6 +22,8 @@ explicitly — not just link to them once in a README aside.
 | [DUnitX](https://github.com/VSoftTechnologies/DUnitX) | Unit-testing framework — `.agents/rules/tdd-patterns.md` and the `tdd-dunitx`/`dunitx-testing` skills teach `[TestFixture]`/`[Test]`, Red-Green-Refactor and Fakes-via-interface | Apache-2.0 |
 | [PostgreSQL](https://www.postgresql.org/) | Modern SQL database — `.agents/rules/postgresql-patterns.md` and the `postgresql-database` skill teach UPSERT (`ON CONFLICT`), JSONB, and `IDENTITY` columns | PostgreSQL License (permissive, MIT/BSD-style) |
 | [RESTRequest4Delphi](https://github.com/viniciussanchez/RESTRequest4Delphi) | Fluent HTTP client option covered by the `delphi-http-client` skill | MIT |
+| [Spring4D](https://bitbucket.org/sglienke/spring4d) | DI container and interface-based collections — taught by the conditional `spring4d-di` skill (for projects that already use it); API claims verified against its official documentation | Apache-2.0 |
+| [adrianosantostreina/delphi-dev](https://github.com/adrianosantostreina/delphi-dev) | Claude Code plugin whose knowledge base (v3.0.0) was **selectively adapted** into this kit after a three-AI merge-feasibility analysis (`analysis/result/delphi-dev/`): the `delphi-build` and `delphi-encoding` skills, `clean-code/references/numeric-locale.md`, `vcl-component-architecture/references/embedded-resources.md`, the FireDAC driver-registration notes in the database skills, the threading closure-capture section, and the inspiration for `spring4d-di` — all rewritten to this kit's conventions | MIT |
 
 ## 💼 Commercial
 

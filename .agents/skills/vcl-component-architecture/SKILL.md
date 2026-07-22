@@ -64,3 +64,7 @@ intentionally short; the depth lives in these files.
   conventions, runtime vs design-time package layout (`$LIBSUFFIX`,
   requires/contains), property editors, component editors, palette
   categories, and what belongs in which package.
+- `embedded-resources.md` — embedding binary assets via the Resources and
+  Images dialog (RCDATA + `.dres`), reading them with `TResourceStream`,
+  the per-module `HInstance` rule for packages, and the
+  `E1026`/`E2606`/`RC_DATA` pitfalls.

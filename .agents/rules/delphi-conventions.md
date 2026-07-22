@@ -37,7 +37,7 @@ end.
 ## Documentation
 
 - XMLDoc for public methods and properties
-- Comments in Portuguese for Brazilian projects
+- Comments and XMLDoc text in Turkish; code identifiers stay English (kit language contract)
 - Do not comment self-explanatory code
 
 ## Memory Management

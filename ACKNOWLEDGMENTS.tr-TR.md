@@ -22,6 +22,8 @@ sadece README'nin bir köşesinde tek bir linkle geçiştirmek yerine.
 | [DUnitX](https://github.com/VSoftTechnologies/DUnitX) | Birim test framework'ü — `.agents/rules/tdd-patterns.md` ve `tdd-dunitx`/`dunitx-testing` skill'leri `[TestFixture]`/`[Test]`, Red-Green-Refactor ve interface-üzerinden-Fake desenlerini öğretir | Apache-2.0 |
 | [PostgreSQL](https://www.postgresql.org/) | Modern SQL veritabanı — `.agents/rules/postgresql-patterns.md` ve `postgresql-database` skill'i UPSERT (`ON CONFLICT`), JSONB ve `IDENTITY` kolonlarını öğretir | PostgreSQL Lisansı (permissive, MIT/BSD-tarzı) |
 | [RESTRequest4Delphi](https://github.com/viniciussanchez/RESTRequest4Delphi) | `delphi-http-client` skill'inin kapsadığı akıcı HTTP istemci seçeneği | MIT |
+| [Spring4D](https://bitbucket.org/sglienke/spring4d) | DI container ve interface-tabanlı koleksiyonlar — koşullu `spring4d-di` skill'i öğretir (yalnız hâlihazırda kullanan projeler için); API iddiaları resmi dokümantasyona karşı doğrulandı | Apache-2.0 |
+| [adrianosantostreina/delphi-dev](https://github.com/adrianosantostreina/delphi-dev) | Bilgi tabanı (v3.0.0) üç-AI'lı birleştirme fizibilite analizi sonrasında (`analysis/result/delphi-dev/`) bu kite **seçici olarak uyarlanan** Claude Code eklentisi: `delphi-build` ve `delphi-encoding` skill'leri, `clean-code/references/numeric-locale.md`, `vcl-component-architecture/references/embedded-resources.md`, veritabanı skill'lerindeki FireDAC driver-kayıt notları, threading closure-yakalama bölümü ve `spring4d-di` esinlenmesi — tümü bu kitin sözleşmesine göre yeniden yazıldı | MIT |
 
 ## 💼 Ticari
 

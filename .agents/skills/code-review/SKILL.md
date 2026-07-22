@@ -53,7 +53,7 @@ description: "Delphi code review checklist — quality, security, performance, S
 
 ### Documentation
 - [ ] XMLDoc for public methods and properties
-- [ ] Comments in Portuguese when necessary
+- [ ] Comments in Turkish (kit language contract), and only where necessary
 - [ ] Do not comment self-explanatory code
 
 ## Anti-Patterns to Flag

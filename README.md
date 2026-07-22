@@ -248,6 +248,9 @@ delphi-library-expert/
 │       ├── dunitx-testing/          # Unit testing
 │       ├── threading/               # Threading (TThread, TTask, PPL, thread-safety)
 │       ├── code-review/             # Code review
+│       ├── delphi-build/            # Command-line builds — rsvars+MSBuild+log capture, dcc error catalog
+│       ├── delphi-encoding/         # UTF-8 BOM discipline for Delphi sources (Turkish comments!)
+│       ├── spring4d-di/             # Spring4D DI container & collections (conditional — where already used)
 │       ├── rad-repo-scaffold/       # Bootstrap a purpose-fit AI-ready repo structure
 │       ├── rad-prompt-studio/       # Design/Analyze/Edit AI prompts, rules and skills — five-lens methodology
 │       ├── rad-skill-finder/        # Checks for an existing skill before writing a capability from scratch

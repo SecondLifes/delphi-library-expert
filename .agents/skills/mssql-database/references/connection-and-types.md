@@ -10,6 +10,27 @@
   verify on clean machines; installer redistributable from Microsoft).
 - Source: [Connect to Microsoft SQL Server (FireDAC)](https://docwiki.embarcadero.com/RADStudio/en/Connect_to_Microsoft_SQL_Server_(FireDAC)).
 
+### "Object factory for class {GUID} is missing" at first connect
+
+FireDAC registers drivers and wait-cursor UI via `initialization` sections
+of separate units — if none of them is in any used unit's `uses`, the
+linker drops them and the first connection raises the object-factory
+error naming a class like `TFDGUIxWaitCursor`. Checklist for code-only
+(no DataModule) setups:
+
+- Driver: `FireDAC.Phys.MSSQL`, `FireDAC.Phys.MSSQLDef` in a live unit's `uses`.
+- `FireDAC.DApt` — required for any `Open`/`Fetch`.
+- Wait UI, pick ONE: `FireDAC.VCLUI.Wait` (VCL app) or
+  `FireDAC.ConsoleUI.Wait` (console/service/test runner).
+- **Registration ≠ instance:** the wait unit only registers the class; a
+  designer-dropped `TFDGUIxWaitCursor` gets instantiated by the DFM, but a
+  pure-code setup must create one instance itself (a small setup unit
+  creating `TFDGUIxWaitCursor` in `initialization`, `Provider := 'Console'`
+  for non-VCL hosts, freed in `finalization`).
+- Another GUID/class in the message → grep the class name under
+  `$(BDS)\source\data\firedac\` — the unit implementing it is the missing
+  `uses` entry.
+
 ## Connection parameters
 
 ```pascal

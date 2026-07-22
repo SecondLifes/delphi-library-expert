@@ -13,6 +13,24 @@
 
 ## FireDAC Connection with PostgreSQL
 
+### Driver registration ("Object factory ... is missing" hatası)
+
+FireDAC sürücü ve wait-cursor sınıflarını ayrı unit'lerin
+`initialization`'ında kaydeder — hiçbir canlı unit bunları `uses`'a
+almazsa linker atar ve ilk bağlantı `TFDGUIxWaitCursor` benzeri bir sınıf
+adıyla object-factory hatası verir. Kod-temelli (DataModule'süz) kurulum
+kontrol listesi:
+
+- Sürücü: `FireDAC.Phys.PG` + `FireDAC.Phys.PGDef` bir canlı unit'in `uses`'ında.
+- `FireDAC.DApt` — her `Open`/`Fetch` için zorunlu.
+- Wait UI, BİRİNİ seç: `FireDAC.VCLUI.Wait` (VCL) veya
+  `FireDAC.ConsoleUI.Wait` (konsol/servis/test runner).
+- **Kayıt ≠ örnek:** wait unit'i yalnız sınıfı kaydeder; designer'a
+  bırakılan `TFDGUIxWaitCursor`'ı DFM örnekler ama saf-kod kurulumda bir
+  örneği kendin oluşturmalısın (`initialization`'da `TFDGUIxWaitCursor`
+  yaratan küçük bir setup unit'i; VCL-dışı host'ta `Provider := 'Console'`;
+  `finalization`'da serbest bırak).
+
 ### Minimum Configuration
 
 ```pascal
@@ -22,11 +40,11 @@ interface
 
 uses
   FireDAC.Comp.Client,
-  FireDAC.Phys.PG,         //Driver PostgreSQL
-  FireDAC.Phys.PGDef,      //Defaults do PostgreSQL
+  FireDAC.Phys.PG,         { PostgreSQL sürücüsü — initialization'da kendini kaydeder }
+  FireDAC.Phys.PGDef,      { PostgreSQL varsayılanları }
   FireDAC.Stan.Def,
   FireDAC.Stan.Pool,
-  FireDAC.DApt;
+  FireDAC.DApt;            { Open/Fetch için zorunlu }
 
 type
   ///<summary>

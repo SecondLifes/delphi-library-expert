@@ -60,7 +60,7 @@ Bu klasör kitin **kalbi**dir. Yeni bir kural/komut/skill eklerken/düzenlerken 
 |---|---|
 | `review.md` | `/review` slash-komutunun kaynağı — git diff'i proje kurallarına göre incelet. |
 
-### `.agents/skills/` — 26 klasör, isteğe bağlı yüklenen derin bilgi
+### `.agents/skills/` — 29 klasör, isteğe bağlı yüklenen derin bilgi
 
 Skill'ler, rules'tan farklı olarak **otomatik yüklenmez** — AI, konuyla ilgili bir istek geldiğinde ilgili `SKILL.md`'yi kendisi seçip okur (progressive disclosure). Her skill'in kendi klasöründe `SKILL.md` (giriş noktası) ve bazılarında `references/` (derin referans) bulunur.
 
@@ -73,6 +73,14 @@ Skill'ler, rules'tan farklı olarak **otomatik yüklenmez** — AI, konuyla ilgi
 | `unidac-data-access` | Devart UniDAC (TUniConnection, provider unit'leri, SpecificOptions) — FireDAC alternatifi, yalnızca lisanslı projelerde; yeni bağımlılık olarak eklemek kullanıcı onayı gerektirir. |
 | `fastreport-vcl` | FastReport VCL raporlama — TfrxReport/TfrxDBDataSet bağlantısı, bant tasarımı, export'lar; veri şekillendirme SQL'de kalır, rapor script'i sunum-amaçlıdır. |
 | `tms-vcl-ui` | TMS VCL UI Pack (TAdvStringGrid ailesi) — Aurelius (ORM) ve FlexCel (Excel) skill'lerinden ayrıdır, karıştırılmaz. |
+
+**`delphi-dev` eklentisinden seçici emilimle eklenenler (2026-07, 3 adet — kaynak: `adrianosantostreina/delphi-dev` MIT, bkz. ACKNOWLEDGMENTS ve `analysis/result/delphi-dev/synthesis_claude_v1.md`):**
+
+| Skill | Ne işe yarar |
+|---|---|
+| `delphi-build` | Komut satırından derleme — rsvars+MSBuild+log yakalama, ilk-hata teşhisi, dcc32 hata kataloğu (E2003/E2065), MSB6003 response-file çözümü. `references/` iki dosyalı: `msbuild-with-log.md`, `msb6003-response-files.md`. Kitin "derleyip doğrula" zorunluluğunun pratik ayağı. |
+| `delphi-encoding` | Delphi kaynak dosyası encoding disiplini — `.pas`/`.dpr`/`.dpk`/`.inc` için UTF-8 BOM şartı, mojibake teşhisi/onarımı, Türkçe karakter tablosu (`references/utf8-bom.md`). Kit Türkçe yorum yazdığı için kritik. |
+| `spring4d-di` | Spring4D DI container (kayıt, lifetime, decorator, composition root) + interface-tabanlı Collections — **koşullu**: yalnız Spring4D kullanan/onaylayan projelerde; `solid-patterns.md`'nin constructor-injection disiplinini otomatikleştirir. API iddiaları Context7 üzerinden resmi dokümana karşı doğrulandı. |
 
 **Temel kitten devralınan Delphi/mimari skill'leri (16 adet):**
 
@@ -117,7 +125,7 @@ Bu klasörlerin çoğu **üretilmiş** (generated) içerik barındırır — kay
 | `.claude/settings.json` | Elle yazılır | İzin ayarları. |
 | `.claude/rules/*.md` (12 dosya) | ⚙️ **Üretilmiş** | `.agents/rules/`'ın birebir kopyası. |
 | `.claude/commands/review.md` | ⚙️ **Üretilmiş** | `.agents/commands/review.md`'nin kopyası — `/review` komutu. |
-| `.claude/commands/<skill-adı>.md` (26 dosya) | ⚙️ **Üretilmiş** | Her `.agents/skills/*` klasörü için otomatik üretilen ince komut sarmalayıcısı (ör. `/vcl-component-architecture`). |
+| `.claude/commands/<skill-adı>.md` (29 dosya) | ⚙️ **Üretilmiş** | Her `.agents/skills/*` klasörü için otomatik üretilen ince komut sarmalayıcısı (ör. `/vcl-component-architecture`). |
 | `.cursor/rules/*.md` (12 dosya) | ⚙️ **Üretilmiş** | `.agents/rules/`'ın Cursor formatındaki kopyası. |
 | `.gemini/rules/project-rules.md` | Elle yazılır | Gemini/Antigravity için `AGENTS.md` benzeri kısa özet — kütüphane-mimarı kimlik dahil. |
 | `.github/copilot-instructions.md` | Elle yazılır | GitHub Copilot ön-prompt'u; `AGENTS.md`'ye referans verir, tekrar etmez. |

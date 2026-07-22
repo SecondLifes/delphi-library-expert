@@ -200,7 +200,7 @@ Tutarlı ve zorunlu adlandırmalar:
 
 Yapı İngilizce README ile birebir aynıdır — tam ağaç için
 [README.md'nin Kit Structure bölümüne](README.md#-kit-structure) bakın.
-Özet: `.agents/` tek kaynak (12 kural, 29 skill — çekirdek:
+Özet: `.agents/` tek kaynak (12 kural, 36 skill — çekirdek:
 `vcl-component-architecture`), `.claude/`/`.cursor/` üretilmiş kopyalar,
 `examples/` derlenebilir referans örnekler (`vcl-component-example.pas`,
 `mssql-repository-example.pas` dahil), `docs/proje-haritasi.md` Türkçe

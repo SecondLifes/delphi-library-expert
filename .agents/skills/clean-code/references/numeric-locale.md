@@ -2,9 +2,9 @@
 
 `StrToFloat`, `StrToCurr`, `StrToFloatDef`, `StrToCurrDef` (and the
 `Try...` variants) use the **system locale's decimal separator** by
-default. In Turkish locale (like pt-BR) the decimal separator is a
-**comma** (`,`) and the thousands separator is a dot (`.`) — the exact
-opposite of the invariant/English format.
+default. In Turkish locale the decimal separator is a **comma** (`,`)
+and the thousands separator is a dot (`.`) — the exact opposite of the
+invariant/English format.
 
 ## The silent bug
 
@@ -57,5 +57,5 @@ machine locale.
 exist since Delphi XE.
 
 > Kaynak: `adrianosantostreina/delphi-dev` (MIT) bilgi tabanından
-> uyarlanmıştır (pt-BR vakası Türkçe locale'e çevrildi) — bkz.
+> uyarlanmıştır (örnekler Türkçe locale'e çevrildi) — bkz.
 > ACKNOWLEDGMENTS.

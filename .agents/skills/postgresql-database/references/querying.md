@@ -59,7 +59,7 @@ CREATE TABLE customer_settings (
 
 -- Inserir JSON
 INSERT INTO customer_settings (customer_id, settings)
-VALUES (1, '{"theme": "dark", "language": "pt-BR", "notifications": true}');
+VALUES (1, '{"theme": "dark", "language": "tr-TR", "notifications": true}');
 
 -- Consultar campo específico
 SELECT settings->>'theme' AS theme FROM customer_settings WHERE customer_id = 1;

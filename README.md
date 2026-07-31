@@ -266,8 +266,7 @@ delphi-library-expert/
 │       └── powershell-master/   # PowerShell 7+ expertise — scripts, modules, CI/CD, cross-platform
 │
 ├── tools/
-│   ├── generate-ai-configs.ps1      # Regenerates .claude/rules, .cursor/rules, .claude/commands
-│   └── resize-images.bat            # Shrinks oversized generated banner PNGs
+│   └── generate-ai-configs.ps1      # Regenerates .claude/rules, .cursor/rules, .claude/commands
 │
 ├── .claude/                         # CLAUDE.md (hand-authored) + generated rules/commands
 ├── .github/copilot-instructions.md  # 🤖 Pre-prompt for GitHub Copilot

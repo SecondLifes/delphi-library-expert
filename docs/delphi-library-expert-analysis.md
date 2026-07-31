@@ -27,7 +27,7 @@ docs/image-prompts/CHANGELOG/proje-haritasi).
 | Generator coverage | script's own coverage check | ✅ "every rule/command/skill is mentioned" in `proje-haritasi.md` |
 | Bundled `rad-*` staleness (5 skills) | `diff -rq` vs workspace `.claude/skills/` masters | ✅ all IDENTICAL |
 | `[FILL IN]` residue | `grep -rn "FILL IN" --include="*.md"` | ✅ none |
-| Stale references to pruned content | `grep -rIl` for dmvc/horse/intraweb/dext/acbr/mysql-database/firebird-database outside legitimately-mentioning files (README provenance, CHANGELOG Removed, ACKNOWLEDGMENTS lineage, proje-haritasi scope note, rad-python's generic pytest example) | ✅ none |
+| Stale references to pruned content | `grep -rIl` for dmvc/horse/intraweb/dext/acbr/mysql-database/firebird-database outside legitimately-mentioning files (README provenance, CHANGELOG Removed, ACKNOWLEDGMENTS lineage, proje-haritasi scope note, python's generic pytest example) | ✅ none |
 | `.claude/settings.json` origin residue | content read | ✅ clean (boss/msbuild/generator allowlist fits this kit) |
 | Origin-machine absolute paths | grep for `i9/Palestras` | ✅ fixed in `examples/file-copy-app/*.md` (were `file:///c:/i9/Palestras/ACBr/...` links from the upstream author's machine) |
 | External claims verification | WebSearch against official sources | ✅ Delphi 13.1 Florence (embarcadero blog, blog.marcocantu.com), FireDAC `DriverID=MSSQL` params (docwiki), UniDAC `TUniConnection`/`SpecificOptions` (docs.devart.com), FastReport `TfrxDBDataSet` enable-per-report (fast-report.com manual), `TAdvStringGrid` capabilities (tmssoftware.com) — links recorded in ACKNOWLEDGMENTS |

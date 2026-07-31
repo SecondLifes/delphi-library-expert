@@ -124,9 +124,9 @@ Skill'ler, rules'tan farklı olarak **otomatik yüklenmez** — AI, konuyla ilgi
 |---|---|---|
 | `rad-prompt-studio` | AI promptu/kural dosyası/skill'i tasarlar (Design), beş-mercek kimliğiyle analiz eder (Analysis), önceki analizleri değerlendirir (Evaluation) ve onay kapılı düzenler (Edit). | `AGENTS.md`'nin başındaki not, bu skill'e herhangi bir referansı beş merceği birden yükleme talimatı sayar. |
 | `rad-skill-finder` | Sıfırdan yazmadan önce ilgili bir skill olup olmadığını kontrol eder — `AGENTS.md`'nin "Skill Check (Mandatory)" bölümünün dayandığı araç. | Delphi'ye özgü değil, genel amaçlı. |
-| `rad-python` | AI'nin yardımcı script yazması gerektiğinde kullanılır. | Delphi'ye özgü değil, genel amaçlı. |
+| `python` | AI'nin yardımcı script yazması gerektiğinde kullanılır. | Delphi'ye özgü değil, genel amaçlı. |
 | `rad-web-scraping` | Web'den yapılandırılmış veri çıkarma. | Genel amaçlı; Skill Check'in "hiçbir şey bulunamadı" fallback'i. |
-| `rad-powershell-master` | PowerShell 7+ betik/modül/cmdlet uzmanlığı, CI/CD, cross-platform. | Bu kitte doğrudan kullanım alanı var: `tools/generate-ai-configs.ps1` PowerShell'dir. |
+| `powershell-master` | PowerShell 7+ betik/modül/cmdlet uzmanlığı, CI/CD, cross-platform. | Bu kitte doğrudan kullanım alanı var: `tools/generate-ai-configs.ps1` PowerShell'dir. |
 
 ---
 

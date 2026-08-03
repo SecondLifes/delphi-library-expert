@@ -4,6 +4,18 @@ All notable changes to the **Delphi Library AI Spec-Kit** are documented
 here. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and the kit itself follows Semantic Versioning.
 
+## [1.0.1] — 2026-08-03
+
+### Fixed
+
+- `CONTRIBUTING.md`/`.tr-TR.md` and `SECURITY.md`/`.tr-TR.md` linked to
+  `github.com/SecondLife/delphi-library-expert` — a typo'd owner name
+  (missing trailing `s`) that 404s. The real authenticated owner is
+  `SecondLifes`; every link now points there. Root cause was a stale
+  `github_username_or_org` value in the workspace's `template-vars.json`,
+  already fixed upstream — this propagates that fix to files generated
+  before the correction.
+
 ## [1.0.0] — 2026-07-22
 
 Initial release, derived from this workspace's `delphi-expert` kit @

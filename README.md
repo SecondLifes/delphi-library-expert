@@ -226,8 +226,8 @@ delphi-library-expert/
 │   │   └── threading-patterns.md    # Threading (TThread, TTask, Synchronize/Queue)
 │   ├── commands/
 │   │   └── review.md                # Slash-command source: /review
-│   └── skills/                      # On-demand skills (SKILL.md per folder) — read natively by
-│       │                            # Claude Code, Cursor, Codex CLI, Copilot and Gemini/Antigravity
+│   └── skills/                      # On-demand skills (SKILL.md per folder) — the only editable copy;
+│       │                            # Claude Code reaches them via generated .claude/skills/ links
 │       ├── vcl-component-architecture/ # ⭐ Core: TComponent lifecycle, streaming, editors, packages
 │       ├── mssql-database/          # SQL Server via FireDAC
 │       ├── postgresql-database/     # PostgreSQL via FireDAC
@@ -431,7 +431,7 @@ derivation lineage (`delphi-expert` → this kit).
 Pull Requests are welcome! If your favorite Delphi library or component suite needs a guide for AI, add:
 
 1. **Rule** → `.agents/rules/your-topic.md`, then run `pwsh tools/generate-ai-configs.ps1` to regenerate `.claude/rules/` and `.cursor/rules/` — do **not** hand-edit those two folders directly, your change will be overwritten on the next run.
-2. **Skill** → `.agents/skills/your-topic/SKILL.md` (one copy, read natively by every supported tool — no content to regenerate, but run `pwsh tools/generate-ai-configs.ps1` afterward so Claude Code also gets the matching `/your-topic` command wrapper).
+2. **Skill** → `.agents/skills/your-topic/SKILL.md` (one copy, the only place it is ever edited — no content to regenerate, but run `pwsh tools/generate-ai-configs.ps1` afterward so Claude Code also gets the matching `/your-topic` command wrapper).
 3. **Reference** → mention it in `AGENTS.md` (and `.gemini/rules/project-rules.md` if it's framework/database-specific, matching the existing entries).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full process.

@@ -89,13 +89,6 @@ Skill'ler, rules'tan farklı olarak **otomatik yüklenmez** — AI, konuyla ilgi
 
 | Skill | Ne işe yarar |
 |---|---|
-| `dmvcframework` | DelphiMVCFramework çekirdeği: engine bootstrap/sunucu backend'leri, controller'lar, routing attribute'ları, `IMVCResponse`, nesne sahiplik kuralları, ActiveRecord ORM, Repository, DI container, validation, middleware, JWT, SSE, dotEnv. `reference/` altı dosyalı + `scripts/` (build/run bat'leri, Delphi sürüm keşfi dahil). |
-| `dmvcframework-minimal-api` | Controller sınıfsız lambda route'lar — route grupları (`Prefix`, `MapGet`/`MapPost`), tip-güdümlü parametre bağlama, dosya yükleme, endpoint/HTTP filtreleri, `.AsWeb`. |
-| `dmvcframework-webapp` | Sunucu taraflı web uygulamaları: TemplatePro (kalıtım, blok, filtre), fragment'ler, `ViewData` sahiplik kuralları, cookie/JWT login, statik dosyalar, HTMX yardımcıları. |
-| `dmvcframework-ui` | Wizard'ın ürettiği sunum katmanı: Bootstrap 5.3, `baselayout.html`, `style.css` brand token'ları, dark/light mod, toast'lar. |
-| `dmvcframework-security` | Güvenli kodlama referansı (VibeSec'ten DMVC API'sine uyarlanmış): erişim kontrolü/IDOR, mass assignment, SQL injection, XSS, CSRF, path traversal, upload, SSRF, güvenlik başlıkları, JWT sıkılaştırma. Diğer sunucu skill'leri bunu zorunlu kılar. |
-| `dmvcframework-testing` | In-process `IMVCServer` + `IMVCRESTClient` + DUnitX ile entegrasyon testleri; CRUD/auth/yetkilendirme test kalıpları; `scripts/run-tests.bat`. (Entegrasyon testidir — `tdd-patterns.md`'nin birim-test izolasyon kuralıyla çelişmez, farklı katmandır.) |
-| `htmx-skill` | htmx.org resmi dokümantasyonunun sayfa sayfa indeksi — doğru sayfayı bulup okutur, ezberden htmx yazdırmaz. |
 
 **Temel kitten devralınan Delphi/mimari skill'leri (16 adet):**
 

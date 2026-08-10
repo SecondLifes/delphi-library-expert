@@ -251,13 +251,6 @@ delphi-library-expert/
 │       ├── delphi-build/            # Command-line builds — rsvars+MSBuild+log capture, dcc error catalog
 │       ├── delphi-encoding/         # UTF-8 BOM discipline for Delphi sources (Turkish comments!)
 │       ├── spring4d-di/             # Spring4D DI container & collections (conditional — where already used)
-│       ├── dmvcframework/           # DelphiMVCFramework core — controllers, ActiveRecord, DI, JWT, SSE
-│       ├── dmvcframework-minimal-api/ # DMVC lambda routes (Prefix/MapGet), filters, uploads
-│       ├── dmvcframework-webapp/    # Server-side views — TemplatePro + HTMX, ViewData ownership
-│       ├── dmvcframework-ui/        # DMVC wizard UI layer — Bootstrap 5.3, style.css, dark mode
-│       ├── dmvcframework-security/  # Secure coding for DMVC endpoints (IDOR, SQLi, XSS, CSRF, JWT)
-│       ├── dmvcframework-testing/   # In-process IMVCServer + IMVCRESTClient + DUnitX integration tests
-│       ├── htmx-skill/              # Index of the official htmx.org documentation
 │       ├── rad-repo-scaffold/       # Bootstrap a purpose-fit AI-ready repo structure
 │       ├── rad-prompt-studio/       # Design/Analyze/Edit AI prompts, rules and skills — five-lens methodology
 │       ├── rad-skill-finder/        # Checks for an existing skill before writing a capability from scratch

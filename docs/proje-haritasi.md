@@ -39,7 +39,7 @@ Kuralların, komutların ve becerilerin (skills) **gerçek içeriği sadece `.ag
 
 Bu klasör kitin **kalbi**dir. Yeni bir kural/komut/skill eklerken/düzenlerken HER ZAMAN burada çalışılır.
 
-### `.agents/rules/` — 12 dosya, konu-bazlı kurallar
+### `.agents/rules/` — 15 dosya, konu-bazlı kurallar
 
 | Dosya | Konu |
 |---|---|
@@ -65,7 +65,7 @@ Bu klasör kitin **kalbi**dir. Yeni bir kural/komut/skill eklerken/düzenlerken 
 |---|---|
 | `review.md` | `/review` slash-komutunun kaynağı — git diff'i proje kurallarına göre incelet. |
 
-### `.agents/skills/` — 36 klasör, isteğe bağlı yüklenen derin bilgi
+### `.agents/skills/` — 29 klasör, isteğe bağlı yüklenen derin bilgi
 
 Skill'ler, rules'tan farklı olarak **otomatik yüklenmez** — AI, konuyla ilgili bir istek geldiğinde ilgili `SKILL.md`'yi kendisi seçip okur (progressive disclosure). Her skill'in kendi klasöründe `SKILL.md` (giriş noktası) ve bazılarında `references/` (derin referans) bulunur.
 
@@ -133,11 +133,11 @@ Bu klasörlerin çoğu **üretilmiş** (generated) içerik barındırır — kay
 |---|---|---|
 | `.claude/CLAUDE.md` | Elle yazılır | Claude Code'un otomatik okuduğu kök talimat — kütüphane-mimarı kimlik + `.agents/` mimarisine yönlendirme. |
 | `.claude/settings.json` | Elle yazılır | İzin ayarları. |
-| `.claude/rules/*.md` (12 dosya) | ⚙️ **Üretilmiş** | `.agents/rules/`'ın birebir kopyası. |
+| `.claude/rules/*.md` (15 dosya) | ⚙️ **Üretilmiş** | `.agents/rules/`'ın birebir kopyası. |
 | `.claude/skills/<skill-adı>` | ⚙️ **Üretilmiş link** | `.agents/skills/<skill-adı>`'a işaret eden junction (Windows) / symlink. Claude Code skill'leri **sadece** `.claude/skills/` altında keşfeder; `.agents/skills/` onun keşif konumlarından biri değil. İçerik değil, link — `.gitignore`'da, commit'lenmez, klonlandıktan sonra generator yeniden üretir. |
 | `.claude/commands/review.md` | ⚙️ **Üretilmiş** | `.agents/commands/review.md`'nin kopyası — `/review` komutu. |
-| `.claude/commands/<skill-adı>.md` (36 dosya) | ⚙️ **Üretilmiş** | Her `.agents/skills/*` klasörü için otomatik üretilen ince komut sarmalayıcısı (ör. `/vcl-component-architecture`). |
-| `.cursor/rules/*.md` (12 dosya) | ⚙️ **Üretilmiş** | `.agents/rules/`'ın Cursor formatındaki kopyası. |
+| `.claude/commands/<skill-adı>.md` (29 dosya) | ⚙️ **Üretilmiş** | Her `.agents/skills/*` klasörü için otomatik üretilen ince komut sarmalayıcısı (ör. `/vcl-component-architecture`). |
+| `.cursor/rules/*.md` (15 dosya) | ⚙️ **Üretilmiş** | `.agents/rules/`'ın Cursor formatındaki kopyası. |
 | `.gemini/rules/project-rules.md` | Elle yazılır | Gemini/Antigravity için `AGENTS.md` benzeri kısa özet — kütüphane-mimarı kimlik dahil. |
 | `.github/copilot-instructions.md` | Elle yazılır | GitHub Copilot ön-prompt'u; `AGENTS.md`'ye referans verir, tekrar etmez. |
 | `.kiro/steering/*.md` (4 dosya) | Elle yazılır | Kiro steering dokümanları — `product.md` (kütüphane odaklı vizyon), `tech.md` (Delphi 13.x/MSSQL/PostgreSQL stack), `structure.md` (kütüphane yerleşimi + katmanlı mimari), `frameworks.md` (bileşen mimarisi/ticari paketler/DB rehberi). |

@@ -1,5 +1,5 @@
 ---
-name: "MSSQL Database"
+name: mssql-database
 description: "Development patterns with Microsoft SQL Server via FireDAC — connection, IDENTITY/OUTPUT, MERGE, paging, isolation levels, MSSQL↔PostgreSQL differences"
 ---
 

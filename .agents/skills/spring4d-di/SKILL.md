@@ -1,5 +1,5 @@
 ---
-name: "Spring4D DI Container & Collections"
+name: spring4d-di
 description: "Spring4D dependency injection container (registration, lifetimes, decorators, composition root) and interface-based collections (IList<T>, TCollections) — for projects that already use Spring4D"
 ---
 

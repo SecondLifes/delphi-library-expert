@@ -32,7 +32,7 @@
 - **Isolation:** know the DB's `READ_COMMITTED_SNAPSHOT` state; snapshot isolation is opt-in
 - **Metadata:** `INFORMATION_SCHEMA` / `sys.*`
 - **Skills:** `.agents/skills/mssql-database/SKILL.md`
-- **Rules:** `.cursor/rules/mssql-patterns.md`
+- **Rules:** `.agents/rules/mssql-patterns.md`
 
 ### PostgreSQL — Critical Rules
 
@@ -45,7 +45,7 @@
 - **PL/pgSQL:** Functions (`SELECT * FROM fn()`) / Procedures (`CALL sp()`, PG 11+)
 - **Metadata:** Use `information_schema`
 - **Skills:** `.agents/skills/postgresql-database/SKILL.md`
-- **Rules:** `.cursor/rules/postgresql-patterns.md`
+- **Rules:** `.agents/rules/postgresql-patterns.md`
 
 ### Threading & Multi-Threading — Critical Rules
 
@@ -57,7 +57,7 @@
 - **TCriticalSection:** `Enter`/`Leave` ALWAYS in `finally` — never out
 - **Anti-patterns:** `Sleep()` in the main thread, `FreeOnTerminate + WaitFor`, variables without lock
 - **Skills:** `.agents/skills/threading/SKILL.md`
-- **Rules:** `.cursor/rules/threading-patterns.md`
+- **Rules:** `.agents/rules/threading-patterns.md`
 
 ## External Dependencies
 

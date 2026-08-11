@@ -39,7 +39,7 @@ The supported building blocks:
 - **Features:** IDENTITY/SEQUENCE, OUTPUT clause, MERGE upsert, OFFSET/FETCH paging, snapshot isolation, window functions.
 - **Critical rules:** `OUTPUT`+`Open` (not `ExecSQL`), `SCOPE_IDENTITY()` never `@@IDENTITY`, `MERGE WITH (HOLDLOCK)`, `datetime2` over `datetime`.
 - **Skills:** `.agents/skills/mssql-database/SKILL.md`
-- **Rules:** `.cursor/rules/mssql-patterns.md`
+- **Rules:** `.agents/rules/mssql-patterns.md`
 
 ### PostgreSQL Database
 
@@ -48,7 +48,7 @@ The supported building blocks:
 - **Features:** IDENTITY (SQL Standard), UPSERT (`ON CONFLICT`), indexable JSONB, Full-Text Search (`tsvector`), recursive CTEs, Window Functions, ENUM types, Schemas, Partitioning, LISTEN/NOTIFY, extensions (`pgcrypto`, `pg_trgm`).
 - **Critical rules:** `IDENTITY` instead of `SERIAL`, CharacterSet UTF8, `RETURNING` with `Open`, metadata via `information_schema`.
 - **Skills:** `.agents/skills/postgresql-database/SKILL.md`
-- **Rules:** `.cursor/rules/postgresql-patterns.md`
+- **Rules:** `.agents/rules/postgresql-patterns.md`
 
 ### UniDAC (Devart) — Data Access Alternative
 
@@ -63,7 +63,7 @@ The supported building blocks:
 - **Rule of Thumb:** NEVER access VCL from secondary thread → `TThread.Synchronize` (blocking) or `TThread.Queue` (non-blocking).
 - **Thread-Safety:** `TCriticalSection`, `TMonitor`, `TInterlocked`, `TThreadList<T>`, `TMultiReadExclusiveWriteSynchronizer`, `TThreadedQueue<T>`.
 - **Skills:** `.agents/skills/threading/SKILL.md`
-- **Rules:** `.cursor/rules/threading-patterns.md`
+- **Rules:** `.agents/rules/threading-patterns.md`
 
 ## Decision Guides
 

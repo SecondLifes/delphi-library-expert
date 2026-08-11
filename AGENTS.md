@@ -201,7 +201,7 @@ for SQL Server).
 - ❌ New `datetime` columns — use `datetime2`
 
 > **Skills:** `.agents/skills/mssql-database/SKILL.md`
-> **Rules:** `.cursor/rules/mssql-patterns.md`
+> **Rules:** `.agents/rules/mssql-patterns.md`
 
 ## PostgreSQL Database
 
@@ -243,7 +243,7 @@ FConnection.TxOptions.Isolation := xiReadCommitted;
 - ❌ Ignore indexes on WHERE/JOIN columns
 
 > **Skills:** `.agents/skills/postgresql-database/SKILL.md`
-> **Rules:** `.cursor/rules/postgresql-patterns.md`
+> **Rules:** `.agents/rules/postgresql-patterns.md`
 
 ## Data Access Layer Choice — FireDAC vs UniDAC
 
@@ -309,7 +309,7 @@ Threads are essential for keeping the UI responsive and processing data in paral
 - ❌ `TCriticalSection.Leave` outside `finally`
 
 > **Skills:** `.agents/skills/threading/SKILL.md`
-> **Rules:** `.cursor/rules/threading-patterns.md`
+> **Rules:** `.agents/rules/threading-patterns.md`
 
 ## Naming Conventions — Pascal Guide
 

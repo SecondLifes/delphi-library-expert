@@ -65,7 +65,7 @@ Bu klasör kitin **kalbi**dir. Yeni bir kural/komut/skill eklerken/düzenlerken 
 |---|---|
 | `review.md` | `/review` slash-komutunun kaynağı — git diff'i proje kurallarına göre incelet. |
 
-### `.agents/skills/` — 29 klasör, isteğe bağlı yüklenen derin bilgi
+### `.agents/skills/` — 30 klasör, isteğe bağlı yüklenen derin bilgi
 
 Skill'ler, rules'tan farklı olarak **otomatik yüklenmez** — AI, konuyla ilgili bir istek geldiğinde ilgili `SKILL.md`'yi kendisi seçip okur (progressive disclosure). Her skill'in kendi klasöründe `SKILL.md` (giriş noktası) ve bazılarında `references/` (derin referans) bulunur.
 
@@ -121,6 +121,7 @@ Skill'ler, rules'tan farklı olarak **otomatik yüklenmez** — AI, konuyla ilgi
 | `rad-skill-finder` | Sıfırdan yazmadan önce ilgili bir skill olup olmadığını kontrol eder — `AGENTS.md`'nin "Skill Check (Mandatory)" bölümünün dayandığı araç. | Delphi'ye özgü değil, genel amaçlı. |
 | `python` | AI'nin yardımcı script yazması gerektiğinde kullanılır. | Delphi'ye özgü değil, genel amaçlı. |
 | `rad-web-scraping` | Web'den yapılandırılmış veri çıkarma. | Genel amaçlı; Skill Check'in "hiçbir şey bulunamadı" fallback'i. |
+| `rad-code-fix` | Dilden ve araç zincirinden bağımsız bütün-dosya kod denetimi: ölçülebilir bir başlangıç durumu alır, bulguları kanıtla raporlar, onaylanan düzeltmeleri bağımlılık DAG'ında yapraktan köke uygular, mevcut koda özellik ekler ve başkasının yazdığı bir bulgu raporunu her maddeyi yeniden doğrulayarak uygular. | Delphi'ye özgü değil, genel amaçlı — ama bu kitin `code-review`/`refactoring` skill'leriyle birlikte çalışır: onlar neye bakılacağını, bu skill değişikliğin nasıl ölçülüp doğrulanacağını söyler. |
 | `powershell-master` | PowerShell 7+ betik/modül/cmdlet uzmanlığı, CI/CD, cross-platform. | Bu kitte doğrudan kullanım alanı var: `tools/generate-ai-configs.ps1` PowerShell'dir. |
 
 ---
@@ -136,7 +137,7 @@ Bu klasörlerin çoğu **üretilmiş** (generated) içerik barındırır — kay
 | `.claude/rules/*.md` (15 dosya) | ⚙️ **Üretilmiş** | `.agents/rules/`'ın birebir kopyası. |
 | `.claude/skills/<skill-adı>` | ⚙️ **Üretilmiş link** | `.agents/skills/<skill-adı>`'a işaret eden junction (Windows) / symlink. Claude Code skill'leri **sadece** `.claude/skills/` altında keşfeder; `.agents/skills/` onun keşif konumlarından biri değil. İçerik değil, link — `.gitignore`'da, commit'lenmez, klonlandıktan sonra generator yeniden üretir. |
 | `.claude/commands/review.md` | ⚙️ **Üretilmiş** | `.agents/commands/review.md`'nin kopyası — `/review` komutu. |
-| `.claude/commands/<skill-adı>.md` (29 dosya) | ⚙️ **Üretilmiş** | Her `.agents/skills/*` klasörü için otomatik üretilen ince komut sarmalayıcısı (ör. `/vcl-component-architecture`). |
+| `.claude/commands/<skill-adı>.md` (30 dosya) | ⚙️ **Üretilmiş** | Her `.agents/skills/*` klasörü için otomatik üretilen ince komut sarmalayıcısı (ör. `/vcl-component-architecture`). |
 | `.cursor/rules/*.md` (15 dosya) | ⚙️ **Üretilmiş** | `.agents/rules/`'ın Cursor formatındaki kopyası. |
 | `.gemini/rules/project-rules.md` | Elle yazılır | Gemini/Antigravity için `AGENTS.md` benzeri kısa özet — kütüphane-mimarı kimlik dahil. |
 | `.github/copilot-instructions.md` | Elle yazılır | GitHub Copilot ön-prompt'u; `AGENTS.md`'ye referans verir, tekrar etmez. |

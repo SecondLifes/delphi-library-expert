@@ -1,11 +1,13 @@
 # Delphi Library AI Spec-Kit — AGENTS.md
 
-> This file is automatically recognized by **Codex CLI**, **Antigravity**, **GitHub Copilot**, **Cursor** and **Kiro**.
-> It defines the universal rules for Delphi library/component development with AI. For the
+> This kit supports two AI coding tools. **Codex** reads this file directly (from the
+> Git root down to the working directory); **Claude Code** reads `.claude/CLAUDE.md`,
+> which restates the same rules in its own format — it does not override this file.
+> It defines the rules for Delphi library/component development with AI. For the
 > detailed, per-topic version of these rules, see `.agents/rules/*.md`; for skills, see
-> `.agents/skills/*/SKILL.md` — read from that shared location by every tool above
-> plus Claude Code (the Agent Skills open standard; exact discovery/invocation
-> details vary per tool — see `.agents/rules/sync-workflow.md`).
+> `.agents/skills/*/SKILL.md` — Codex reads that folder directly, Claude Code
+> reaches it through generated links under `.claude/skills/` (see
+> `.agents/rules/sync-workflow.md`).
 >
 > If `.agents/skills/rad-prompt-studio/` is referenced or pointed at in any
 > way — by name, by folder, or by a request it naturally matches (designing,
@@ -175,75 +177,18 @@ and reused:
 
 > **Rules:** `.agents/rules/library-packaging.md`
 
-## Microsoft SQL Server Database
+## Databases (Microsoft SQL Server, PostgreSQL)
 
-Access via **FireDAC** (`DriverID=MSSQL`, rides the Microsoft ODBC Driver
-for SQL Server).
+Both are reached through **FireDAC** (`DriverID=MSSQL` over the Microsoft ODBC
+Driver for SQL Server; driver `PG`). Common to both: parameterized queries only
+(never concatenated SQL), explicit transactions for compound writes, no `SELECT *`,
+no N+1 loops, indexes on `WHERE`/`JOIN` columns. Connection setup, full rules and
+anti-patterns are in each engine's rule and skill; read them first.
 
-### Essential Rules MSSQL
-
-- **Parameterized queries only** — never concatenate SQL
-- **New keys via `OUTPUT INSERTED.id`** (+ `Open`, not `ExecSQL`) or `SCOPE_IDENTITY()` — never `@@IDENTITY`
-- **UPSERT via `MERGE WITH (HOLDLOCK)`** — plain MERGE races
-- **Paging via `OFFSET/FETCH`** — `ORDER BY` is mandatory
-- **`datetime2` over `datetime`**, `nvarchar` for user text, `Currency`/BCD for money
-- **Isolation:** know whether `READ_COMMITTED_SNAPSHOT` is on; snapshot isolation needs DB opt-in
-- **Deadlock (1205) handling** via `EFDDBEngineException.Kind = ekDeadlock`; retry only idempotent work
-- **Metadata via `INFORMATION_SCHEMA` / `sys.*`**
-
-### MSSQL Anti-Patterns
-
-- ❌ `ExecSQL` with `OUTPUT` — use `Open`
-- ❌ `@@IDENTITY` — use `SCOPE_IDENTITY()`/`OUTPUT`
-- ❌ `MERGE` without `HOLDLOCK` under concurrency
-- ❌ `SELECT *`, N+1 loops, unindexed WHERE/JOIN columns
-- ❌ `TrustServerCertificate=yes` in production
-- ❌ New `datetime` columns — use `datetime2`
-
-> **Skills:** `.agents/skills/mssql-database/SKILL.md`
-> **Rules:** `.agents/rules/mssql-patterns.md`
-
-## PostgreSQL Database
-
-PostgreSQL is the most advanced open-source database, ideal for modern projects. Access via **FireDAC** (driver `PG`).
-
-### Connection Configuration
-
-```pascal
-FConnection.DriverName := 'PG';
-FConnection.Params.Values['Server'] := 'localhost';
-FConnection.Params.Values['Port'] := '5432';
-FConnection.Params.Database := 'mydb';
-FConnection.Params.UserName := 'postgres';
-FConnection.Params.Password := 'secret';
-FConnection.Params.Values['CharacterSet'] := 'UTF8';
-FConnection.TxOptions.Isolation := xiReadCommitted;
-```
-
-### Essential Rules PostgreSQL
-
-- **IDENTITY instead of SERIAL** — use `GENERATED ALWAYS AS IDENTITY` for new projects (PG 10+)
-- **RETURNING with Open** — `INSERT ... RETURNING id` requires `LQuery.Open`, not `ExecSQL`
-- **native UPSERT** — `INSERT ... ON CONFLICT (col) DO UPDATE SET ...`
-- **JSONB** — for semi-structured data, indexable with GIN
-- **ENUM types** — `CREATE TYPE status AS ENUM ('active', 'inactive')` mapped to Pascal enum
-- **PL/pgSQL** — Functions (`RETURNS TABLE` = Selectable), Procedures (`CALL`, PG 11+)
-- **Explicit transactions** — `StartTransaction/Commit/Rollback`, supports `SAVEPOINT`
-- **Full-Text Search** — `tsvector` + `tsquery` with GIN index
-- **Metadata via `information_schema`**
-
-### PostgreSQL Anti-Patterns
-
-- ❌ Concatenate SQL — use parameterized parameters
-- ❌ `ExecSQL` with `RETURNING` — use `Open`
-- ❌ `SERIAL` in new projects — use `IDENTITY`
-- ❌ `SELECT *` in large tables — select required columns
-- ❌ N+1 queries — use JOIN or subquery
-- ❌ Save JSON as TEXT — use `JSONB`
-- ❌ Ignore indexes on WHERE/JOIN columns
-
-> **Skills:** `.agents/skills/postgresql-database/SKILL.md`
-> **Rules:** `.agents/rules/postgresql-patterns.md`
+| Engine | Non-negotiables | Rule / skill |
+|---|---|---|
+| **SQL Server** | New keys via `OUTPUT INSERTED.id` (with `Open`, not `ExecSQL`) or `SCOPE_IDENTITY()`, never `@@IDENTITY`; upsert with `MERGE WITH (HOLDLOCK)`; paging with `OFFSET/FETCH` (needs `ORDER BY`); `datetime2`, `nvarchar` for user text; know whether `READ_COMMITTED_SNAPSHOT` is on; deadlock 1205 via `ekDeadlock`, retry only idempotent work; never `TrustServerCertificate=yes` in production | `.agents/rules/mssql-patterns.md`, `mssql-database` |
+| **PostgreSQL** | `GENERATED ALWAYS AS IDENTITY`, not `SERIAL`; `RETURNING` needs `Open`; upsert with `ON CONFLICT ... DO UPDATE`; `JSONB`, not JSON in `TEXT`; ENUM types mapped to Pascal enums; `SAVEPOINT` inside explicit transactions; full-text search with `tsvector`/`tsquery` + GIN index; metadata from `information_schema` | `.agents/rules/postgresql-patterns.md`, `postgresql-database` |
 
 ## Data Access Layer Choice — FireDAC vs UniDAC
 
@@ -332,24 +277,13 @@ Use **PascalCase** (InfixCaps) for all identifiers. Reserved words are always lo
 
 ### Unit Naming
 
-```
-LibraryName.Layer.Domain.Feature.pas
-```
-
-Examples:
-
-- `MyLib.Core.Watcher.pas` (library units — dotted namespace owned by the library)
-- `MyApp.Domain.Customer.Entity.pas`
-- `MyApp.Infra.Customer.Repository.pas`
-- `MyApp.Application.Customer.Service.pas`
-- `MyApp.Presentation.Customer.View.pas`
+`LibraryName.Layer.Domain.Feature.pas`: `MyLib.Core.Watcher.pas` (a library unit, in
+the dotted namespace the library owns), `MyApp.Infra.Customer.Repository.pas`.
 
 ### Method Naming
 
-- Action methods: use verbs — `Execute`, `CreateOrder`, `ValidateCustomer`
-- Getters: prefix `Get` — `GetCustomerName`
-- Setters: prefix `Set` — `SetCustomerName`
-- Boolean functions: prefix `Is`, `Has`, `Can` — `IsValid`, `HasPermission`, `CanDelete`
+Actions are verbs (`Execute`, `CreateOrder`); getters `Get...`, setters `Set...`;
+boolean functions `Is`/`Has`/`Can` (`IsValid`, `HasPermission`, `CanDelete`).
 
 ### Unit Test Naming (TDD)
 
@@ -365,168 +299,22 @@ Examples:
 
 ### Components in Forms
 
-Use a 3-letter prefix indicating the type:
-
-| Component | Prefix | Example |
-|-----------|---------|---------|
-| TButton | `btn` | `btnSave` |
-| TEdit | `edt` | `edtName` |
-| TLabel | `lbl` | `lblName` |
-| TComboBox | `cmb` | `cmbStatus` |
-| TDBGrid | `dbg` | `dbgCustomers` |
-| TPanel | `pnl` | `pnlTop` |
-| TPageControl | `pgc` | `pgcMain` |
-| TTabSheet | `tab` | `tabSearch` |
-| TDataSource | `ds` | `dsCustomers` |
-| TFDQuery | `qry` | `qryCustomers` |
-| TFDConnection | `con` | `conMain` |
-| TMemo | `mmo` | `mmoObservation` |
-| TCheckBox | `chk` | `chkActive` |
-| TDateTimePicker | `dtp` | `dtpBirthDate` |
-| TImage | `img` | `imgPhoto` |
-| TListView | `lvw` | `lvwItems` |
-| TTreeView | `tvw` | `tvwCategories` |
-| TToolBar | `tlb` | `tlbMain` |
-| TActionList | `act` | `actMain` |
-| TPopupMenu | `pmn` | `pmnGrid` |
-| TTimer | `tmr` | `tmrRefresh` |
-| TStatusBar | `stb` | `stbMain` |
-
-### DevExpress components in Forms
-
-| Component | Prefix | Example |
-|-----------|---------|---------|
-| TcxGrid | `grd` | `grdCustomers` |
-| TcxGridDBTableView | `tvw` | `tvwCustomers` |
-| TcxDBTreeList | `trl` | `trlCategories` |
-| TdxLayoutControl | `lyt` | `lytMain` |
-| TdxLayoutGroup | `lgrp` | `lgrpPersonal` |
-| TdxLayoutItem | `litm` | `litmName` |
-| TcxDBTextEdit | `edt` | `edtName` |
-| TcxDBComboBox | `cmb` | `cmbStatus` |
-| TcxDBDateEdit | `dte` | `dteBirthDate` |
-| TcxDBCurrencyEdit | `cur` | `curPrice` |
-| TcxDBLookupComboBox | `lcb` | `lcbCity` |
-| TdxBarManager | `bar` | `barMain` |
-| TdxRibbon | `rbn` | `rbnMain` |
-| TdxSkinController | `skn` | `sknController` |
-
-### TMS VCL UI / FastReport components in Forms
-
-| Component | Prefix | Example |
-|-----------|---------|---------|
-| TAdvStringGrid | `asg` | `asgItems` |
-| TDBAdvGrid | `dbg` | `dbgOrders` |
-| TAdvGridWorkbook | `awb` | `awbSheets` |
-| TAdvPanel | `pnl` | `pnlSide` |
-| TfrxReport | `frx` | `frxInvoice` |
-| TfrxDBDataSet | `frxDB` | `frxDBCustomers` |
-| TfrxPDFExport | `frxPdf` | `frxPdfExport` |
+Every component on a form or data module takes a short type prefix: `btnSave`,
+`edtName`, `qryCustomers`; DevExpress `grdCustomers`, `lytMain`. The full VCL,
+DevExpress and TMS VCL UI / FastReport prefix tables are in
+`.agents/rules/delphi-conventions.md`, section "Component Name Prefixes".
 
 ## SOLID principles in Delphi
 
-### S — Single Responsibility Principle (SRP)
+| Principle | In this kit |
+|---|---|
+| **S** — Single Responsibility | One responsibility per unit and class: a validator, a repository and a notification service are three classes, never one `TCustomer` doing all of it |
+| **O** — Open/Closed | Extend through interfaces or inheritance (`IReportExporter` with `TPdfExporter`, `TExcelExporter`), not by editing the existing class |
+| **L** — Liskov Substitution | Any implementation of an interface (FireDAC, in-memory, mock repository) must work wherever the interface is accepted |
+| **I** — Interface Segregation | Small, cohesive interfaces (`IReadableRepository<T>` / `IWritableRepository<T>`), each with a real GUID, not one fat interface |
+| **D** — Dependency Inversion | Depend on interfaces and receive them through **constructor injection** (`TOrderService.Create(AOrderRepo, ANotifier)`) |
 
-Each unit and each class must have **a single responsibility**:
-
-```pascal
-//✅ GOOD — separate responsibilities
-TCustomerValidator = class
-  function Validate(ACustomer: TCustomer): TValidationResult;
-end;
-
-TCustomerRepository = class(TInterfacedObject, ICustomerRepository)
-  function FindById(AId: Integer): TCustomer;
-  procedure Save(ACustomer: TCustomer);
-end;
-
-//❌ BAD — class doing it all
-TCustomer = class
-  procedure Validate;     //should be a Validator
-  procedure SaveToDb;     //should be a Repository
-  procedure SendEmail;    //should be a Service
-end;
-```
-
-### O — Open/Closed Principle (OCP)
-
-Classes should be **open for extension**, closed for modification. Use inheritance and interfaces:
-
-```pascal
-type
-  IReportExporter = interface
-    procedure Export(AReport: TReport);
-  end;
-
-  TPdfExporter = class(TInterfacedObject, IReportExporter)
-    procedure Export(AReport: TReport);
-  end;
-
-  TExcelExporter = class(TInterfacedObject, IReportExporter)
-    procedure Export(AReport: TReport);
-  end;
-```
-
-### L — Liskov Substitution Principle (LSP)
-
-Subtypes must be replaceable with the base type without breaking behavior:
-
-```pascal
-//✅ GOOD — any ICustomerRepository works
-procedure TCustomerService.LoadCustomer(ARepo: ICustomerRepository);
-begin
-  //works with TFireDACCustomerRepo, TMemoryCustomerRepo, TMockCustomerRepo
-  FCustomer := ARepo.FindById(FCustomerId);
-end;
-```
-
-### I — Interface Segregation Principle (ISP)
-
-Small, cohesive interfaces, not "fat" interfaces:
-
-```pascal
-//✅ GOOD — segregated interfaces
-type
-  IReadableRepository<T> = interface
-    function FindById(AId: Integer): T;
-    function FindAll: TObjectList<T>;
-  end;
-
-  IWritableRepository<T> = interface
-    procedure Save(AEntity: T);
-    procedure Delete(AId: Integer);
-  end;
-
-  ICustomerRepository = interface(IReadableRepository<TCustomer>)
-    ['{9359AAB1-A315-47CC-B8EE-FFE972F1E985}']
-    function FindByCpf(const ACpf: string): TCustomer;
-  end;
-```
-
-### D — Dependency Inversion Principle (DIP)
-
-Depend on **abstractions** (interfaces), not concrete implementations. Use **constructor injection**:
-
-```pascal
-type
-  TOrderService = class
-  private
-    FOrderRepo: IOrderRepository;
-    FNotifier: INotificationService;
-  public
-    constructor Create(AOrderRepo: IOrderRepository; ANotifier: INotificationService);
-    procedure PlaceOrder(AOrder: TOrder);
-  end;
-
-constructor TOrderService.Create(AOrderRepo: IOrderRepository; ANotifier: INotificationService);
-begin
-  inherited Create;
-  FOrderRepo := AOrderRepo;
-  FNotifier := ANotifier;
-end;
-```
-
-> **Skills:** `.agents/skills/delphi-patterns/SKILL.md`
+Rules: `.agents/rules/solid-patterns.md`. Worked Delphi examples: `.agents/skills/delphi-patterns/SKILL.md`.
 
 ## Clean Code — Essential Rules
 
@@ -562,22 +350,9 @@ if ACustomer.Age > MINIMUM_AGE then
 
 ### 4. Guard Clauses
 
-```pascal
-//❌ BAD — excessive nesting
-procedure ProcessOrder(AOrder: TOrder);
-begin
-  if Assigned(AOrder) then
-  begin
-    if AOrder.Items.Count > 0 then
-    begin
-      if AOrder.IsValid then
-      begin
-        //real logic here
-      end;
-    end;
-  end;
-end;
+Reject bad input at the top instead of nesting `if ... begin` blocks around the real logic:
 
+```pascal
 //✅ GOOD — guard clauses
 procedure ProcessOrder(AOrder: TOrder);
 begin
@@ -594,15 +369,10 @@ end;
 
 ### 5. Focused and Typed Try/Except
 
-```pascal
-//❌ BAD — generic catch swallowing critical errors (Access Violation, OOM)
-try
-  //large block of long code
-except
-  on E: Exception do //Or worse: without declaring "on E:"
-    ShowMessage(E.Message);
-end;
+Never a generic `on E: Exception do ShowMessage(...)` around a large block: it swallows
+access violations and out-of-memory errors. Catch specific types and re-raise:
 
+```pascal
 //✅ GOOD — specific exceptions and granular recovery
 try
   FConnection.Open;
@@ -808,31 +578,21 @@ Always load, regardless of tool:
 - `examples/**/*.pas` — good practice examples
 - `docs/**/*.md` — documentation
 
-Skills are shared: `.agents/skills/**/SKILL.md` is the single editable copy —
-no tool ever gets its own duplicate of a SKILL.md. Claude Code does need its
-own *entry point*, because it discovers skills only under `.claude/skills/`;
-`tools/generate-ai-configs.ps1` creates one junction/symlink there per skill,
-pointing back at `.agents/skills/`. Those links are generated, gitignored, and
-never hand-made. (Corrected: this section previously claimed every tool reads
-`.agents/skills/` natively as a fallback location — it does not, and the
-result was that no skill in this kit ever triggered on its own.)
+Skills: `.agents/skills/**/SKILL.md` is the single editable copy. Codex reads it
+directly; Claude Code discovers skills only under `.claude/skills/`, where
+`tools/generate-ai-configs.ps1` creates one gitignored junction per skill
+(`.agents/rules/sync-workflow.md`).
 
 For rules, load **only the format that matches the tool you are running as**:
 
 | If you are... | Load |
 |---|---|
 | Claude Code | `.claude/CLAUDE.md` + `.claude/rules/**/*.md` (generated from `.agents/rules/`) |
-| Cursor | `.cursor/rules/**/*.md` (generated from `.agents/rules/`) |
-| Codex CLI | `AGENTS.md` (no per-topic rules folder support — this file is the full ceiling) |
-| GitHub Copilot | `.github/copilot-instructions.md` |
-| Gemini / Antigravity | `.gemini/rules/project-rules.md` |
-| Kiro | `.kiro/steering/**/*.md` |
+| Codex | `AGENTS.md` (no per-topic rules folder support — this file is the full ceiling) |
 
-`.claude/rules/**/*.md` and `.cursor/rules/**/*.md` are **generated copies** of
-`.agents/rules/**/*.md` (single source of truth) — see
-`.agents/rules/sync-workflow.md` for how they're kept in sync. Do not hand-edit
-the generated copies, and do not load more than one tool's rule set in the
-same session — they're mirrors of the same content, not additive.
+`.claude/rules/**/*.md` are **generated copies** of `.agents/rules/**/*.md`; never
+hand-edit them. (Cursor, Copilot, Gemini/Antigravity and Kiro support was removed on
+2026-11-20.)
 
 ### Files AI Must Never Use as Context
 
@@ -842,4 +602,5 @@ same session — they're mirrors of the same content, not additive.
 - Secrets: `*.key`, `*.pfx`, `*.p12`, `.env`, `.env.*`
 - Noise: `*.log`, `*.dmp`, `*.bak`, `*.tmp`
 
-See `.cursorignore`, `.gitignore` and `.vscode/settings.json` for the enforced patterns.
+See `.gitignore` and `.vscode/settings.json` for the enforced patterns. Neither
+supported tool has a repo-level ignore file — see `docs/ai-ignore-strategy.md`.

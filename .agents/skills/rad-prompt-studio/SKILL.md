@@ -85,25 +85,23 @@ current snapshot rather than a hardcoded gate.
 
 ## Working Directory
 
-The skill's working area is the workspace-root `analysis/` folder, not a
-folder inside this skill's own directory:
+Where input comes from and where reports go is defined once, in
+`.agents/rules/analysis-output.md` of the repo this skill runs in: the
+workspace's own rule, or a kit's copy, whose rule 3 names that kit's system
+layer and rule 4 its fallback scan. This file does not restate them; read
+every `analysis/` or `analysis/result/` below as "the location that rule
+resolves".
 
-- **Input** — name a path directly in the request
-  (`"analyze c:\path\to\file.md"`, `"review c:\path\to\some-folder\"`, or
-  a bare "review this workspace" for bulk mode) — this is analyzed in
-  place, nothing needs to be copied anywhere first. If no path is named
-  and it isn't a bulk-review request, `analysis/` (excluding
-  `analysis/result/`) is scanned as a discovery convenience — anything
-  sitting there is offered as a pick-list — but it is never a required
-  staging step; an explicit path always wins regardless of what is or
-  isn't in that folder.
-- **Output** — every analysis, evaluation, and edit report lands at the
-  location `.agents/rules/analysis-output.md` resolves: the `.rad` hub's
-  `analysis\{repo}\{target}\` folder by default (the workspace's own
-  `share\analysis\`), with repo-local `analysis/result/{target_name}/`
-  only as the legacy fallback when the hub isn't installed. Every
-  `analysis/result/` mention elsewhere in this file is shorthand for
-  that resolved location, not an instruction to prefer the legacy path.
+- **Input** — a path named in the request is analyzed in place, always
+  (rule 1); a report named by path (a kit's `analysis/system/codex_v1.md`)
+  is evaluated where it is. Without a path the rule's own order applies:
+  bulk review (rule 2), system analysis (rule 3), then its fallback scan
+  (rule 4) — the root `analysis/` drop box in this workspace, `src/` in a
+  kit.
+- **Output** — the `.rad` hub's `analysis\{repo}\{target}\` folder by
+  default (the workspace's own `share\analysis\`), repo-local
+  `analysis/result/{target_name}/` only as the fallback when the hub isn't
+  installed.
 
 ## Usage
 
@@ -111,12 +109,12 @@ folder inside this skill's own directory:
 
 | You say | What happens |
 |---|---|
-| `"Analyze"` / `"Analiz yap"` (no path given) | Scans `analysis/` (excluding `analysis/result/`) for `.md` files and skill folders sitting there and presents them as a numbered pick-list to choose from; only asks a bare "what would you like me to analyze?" if that folder is empty. |
+| `"Analyze"` / `"Analiz yap"` (no path given) | Runs the fallback scan of `analysis-output.md` rule 4 (this workspace: the root `analysis/` drop box; a kit: `src/`) for `.md` files and skill folders and presents them as a numbered pick-list; only asks a bare "what would you like me to analyze?" if the scan is empty. |
 | `Analyze "c:\path\to\prompt.md"` | Analyzes that file directly, all five lenses, using `analysis-base-prompt.md`. |
 | `Analyze "c:\path\to\some-folder\"` | Analyzes that folder directly (its subdirectories too — a folder analysis that only reads the top-level `SKILL.md` is a critical failure per the master prompt's Deep Traversal Mandate). |
 | `Analyze "spec-kits\some-kit\"` (or any folder shaped like an AI-tool system — `.agents/skills`/`.agents/rules`/`.agents/commands` + an identity file) | Scoped to the system layer only (skills/rules/commands/identity) by default, excluding `examples/`, `docs/`, `src/`, `tools/`, and project meta — see `analysis-base-prompt.md`'s "Spec-kit / AI-tool system-folder scoping". Any `ADDITION` (missing-skill) finding must go through `rad-skill-finder` before being listed. **Output goes to the hub keyed by the owning repo** — `analysis\{kit_name}\{target}\` for a kit target (e.g. `analysis\delphi-expert\...`), per `.agents/rules/analysis-output.md`; writing inside the kit's own repo (`<kit>/analysis/result/`) is only the legacy fallback when the hub isn't installed. |
 | `"Review this workspace"` / `"Bu workspace'i denetle"` | Bulk traversal mode — walks `CLAUDE.md`'s own references depth-first, one result file per target, ending with a `system` write-up. |
-| `"System analizi"` / `"System analysis"` | System Analysis mode — scans only `.claude/skills/` and `share/prompts/`, drops everything on the exclusion list (Golden Rule 7: `*.tr-TR.md` files, `python`, `powershell-master`), then presents the rest as a numbered pick-list and waits for you to choose before analyzing anything. |
+| `"System analizi"` / `"System analysis"` | System Analysis mode on the system layer `analysis-output.md` rule 3 defines — this workspace: `.claude/skills/`, `.claude/rules/` and `share/prompts/`; a kit: `.agents/skills|rules|commands` plus its identity files, never `src/` — drops everything on that rule's exclusion list (`*.tr-TR.md` files, third-party skills such as `python`, `powershell-master`), then presents the rest as a numbered pick-list and waits for you to choose before analyzing anything. |
 | `"Is X still true in this repo?"` | Repo Auditor lens's verification protocol, scoped to that claim. |
 
 Output lands at the resolved location above (hub by default) as `{ai_name}_v{n}.md` — `{n}` increments on a re-run instead of overwriting.
@@ -206,8 +204,9 @@ request only needs the Prompt Engineer & Analyst lens's WORK MODES).
   → `references/prompts/analysis-base-prompt.md`'s Bulk traversal mode.
 - **Analysis, system** — "system analizi" / "system analysis", no specific
   target → `references/prompts/analysis-base-prompt.md`'s System Analysis
-  mode — scoped to just `.claude/skills/` and `share/prompts/`, skipping every
-  `*.tr-TR.md` file (Golden Rule 7).
+  mode — scoped to the system layer `analysis-output.md` rule 3 defines for
+  this repo (workspace or kit), skipping every `*.tr-TR.md` file (Golden
+  Rule 7).
 - **Evaluation** — "değerlendirme yap" / "evaluate the findings for X" /
   "bulguları değerlendir", asked directly rather than as a side effect of
   wanting an edit → Evaluation Mode (below).

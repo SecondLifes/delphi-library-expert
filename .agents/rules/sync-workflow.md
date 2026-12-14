@@ -1,25 +1,24 @@
 ---
-description: "How this repo's multi-tool AI config is organized and kept in sync — read this before editing any rule, command or skill."
+description: "How this repo's AI config is organized and kept in sync — read this before editing any rule, command or skill."
 alwaysApply: true
 ---
 
 # AI Config Source of Truth & Sync Workflow
 
-This repo supports five AI coding tools (Claude Code, Cursor, Codex CLI, GitHub
-Copilot, Gemini/Antigravity CLI). To avoid maintaining near-duplicate copies by
-hand, most content has a single canonical source under `.agents/`.
+This repo supports two AI coding tools: Claude Code and Codex. (Cursor, GitHub
+Copilot, Gemini/Antigravity and Kiro were supported until 2026-11-20, when the
+workspace owner dropped them; their files were deleted.) To avoid maintaining
+near-duplicate copies by hand, most content has a single canonical source under
+`.agents/`.
 
 ## Where content actually lives
 
 | Content | Canonical source | Generated / native copies |
 |---|---|---|
-| Rules (per-topic, glob-scoped) | `.agents/rules/*.md` | `.claude/rules/*.md` and `.cursor/rules/*.mdc` — **generated**, do not hand-edit. Note the extension: Cursor recognizes only `.mdc` under `.cursor/rules` and silently ignores `.md` there (cursor.com/docs/rules). |
+| Rules (per-topic, glob-scoped) | `.agents/rules/*.md` | `.claude/rules/*.md` — **generated**, do not hand-edit. Codex has no per-topic rule folder; it reaches the rules through `AGENTS.md`. |
 | Slash commands | `.agents/commands/*.md` | `.claude/commands/*.md` — **generated**, do not hand-edit |
-| Skills | `.agents/skills/*/SKILL.md` | content is never copied, but Claude Code needs an entry point: a **generated** junction/symlink per skill at `.claude/skills/<skill-name>` → `.agents/skills/<skill-name>`. Claude Code additionally gets a **generated** thin wrapper at `.claude/commands/<skill-name>.md` so the skill is also invocable as an explicit `/<skill-name>` command — see below. |
-| Root universal summary | `AGENTS.md` | none — hand-authored, references `.agents/rules` for detail |
-| Gemini/Antigravity summary | `.gemini/rules/project-rules.md` | none — hand-authored, same role as `AGENTS.md` but Gemini-specific |
-| Copilot pre-prompt | `.github/copilot-instructions.md` | none — hand-authored, references `AGENTS.md` |
-| Kiro steering docs | `.kiro/steering/*.md` | none — different concept (living project context, not per-topic rules), intentionally out of this sync scheme |
+| Skills | `.agents/skills/*/SKILL.md` | content is never copied (Codex reads `.agents/skills/` directly), but Claude Code needs an entry point: a **generated** junction/symlink per skill at `.claude/skills/<skill-name>` → `.agents/skills/<skill-name>`. Claude Code additionally gets a **generated** thin wrapper at `.claude/commands/<skill-name>.md` so the skill is also invocable as an explicit `/<skill-name>` command — see below. |
+| Root universal summary | `AGENTS.md` | none — hand-authored, references `.agents/rules` for detail. Codex reads it directly (its project instructions file, found from the Git root down to the working directory). |
 
 ## Mandatory workflow
 
@@ -31,14 +30,13 @@ immediately run the generator before finishing your turn:**
 pwsh tools/generate-ai-configs.ps1
 ```
 
-This copies the current source into `.claude/rules` (as `.md`) and
-`.cursor/rules` (as `.mdc`), copies commands into `.claude/commands`,
-generates one `.claude/commands/<skill-name>.md` wrapper per folder under
+This copies the current source into `.claude/rules`, copies commands into
+`.claude/commands`, generates one `.claude/commands/<skill-name>.md` wrapper per folder under
 `.agents/skills/`, links each of those skill folders into `.claude/skills/`,
 and removes any generated file, wrapper or link whose source was deleted. If a skill's folder name collides with a
 hand-authored file under `.agents/commands/`, the script skips generating a
 wrapper for it and prints a warning — hand-authored commands always win.
-Never hand-edit files inside `.claude/rules/`, `.cursor/rules/` or
+Never hand-edit files inside `.claude/rules/` or
 `.claude/commands/` directly — they will be silently overwritten on the next
 run and any change made only there will be lost.
 

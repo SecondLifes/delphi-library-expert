@@ -131,8 +131,8 @@ the user decide.
 ## Rules, Commands and Skills — Source of Truth
 
 `.claude/rules/*.md` and `.claude/commands/*.md` are **generated** copies of
-`.agents/rules/*.md` and `.agents/commands/*.md` (the real source of truth,
-shared with Cursor). Never hand-edit a file directly under `.claude/rules/` or
+`.agents/rules/*.md` and `.agents/commands/*.md` (the real source of truth;
+Codex reads `AGENTS.md` and `.agents/skills/` directly). Never hand-edit a file directly under `.claude/rules/` or
 `.claude/commands/` — edit the corresponding file under `.agents/` instead,
 then immediately run:
 

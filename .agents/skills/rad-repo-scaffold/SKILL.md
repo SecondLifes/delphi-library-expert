@@ -1,6 +1,6 @@
 ---
 name: rad-repo-scaffold
-description: Gather a repository's purpose from a prompt or Markdown specification, resolve missing requirements, and create a minimal, purpose-fit AI-ready structure. Use when asked to initialize, scaffold, organize, or make a new or existing repository ready for Codex, Claude, Cursor, Cline, Roo, or other AI coding agents without generating every possible AI-tool directory.
+description: Gather a repository's purpose from a prompt or Markdown specification, resolve missing requirements, and create a minimal, purpose-fit AI-ready structure. Use when asked to initialize, scaffold, organize, or make a new or existing repository ready for Codex and Claude Code without generating every possible AI-tool directory.
 ---
 
 # Rad Repo Scaffold

@@ -19,9 +19,8 @@ report goes or what it is named.
 3. **Request is "system analizi"/"system analysis" or equivalent** →
    System Analysis mode (`analysis-base-prompt.md`'s own section). In a
    kit, the system layer is `.agents/skills/`, `.agents/rules/`,
-   `.agents/commands/` and the four AI-primary identity files
-   (`AGENTS.md`, `.claude/CLAUDE.md`, `.github/copilot-instructions.md`,
-   `.gemini/rules/project-rules.md`) — **never** the kit's own subject-matter
+   `.agents/commands/` and the two AI-primary identity files
+   (`AGENTS.md` for Codex, `.claude/CLAUDE.md` for Claude Code) — **never** the kit's own subject-matter
    code under `src/` or `examples/`. Drop everything on the exclusion list
    (any `*.tr-TR.md` file, and any bundled third-party skill this kit did
    not author), then present the rest as a numbered pick-list and wait for

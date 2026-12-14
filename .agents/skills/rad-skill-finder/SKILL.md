@@ -93,7 +93,7 @@ worse than not searching at all.
 |---|---|
 | `"Is there a skill for PostgreSQL?"` / `"GitHub Actions için bir skill ara"` | Runs the Search order below (local workspace → official vendor catalogs → `npx skills` → 4 directory sites → GitHub awesome-lists → MCP/plugin registries → open web) with the evidence rule (queries + results shown, ≥3 phrasings), downloads the strong match into quarantine, security-scans it, and presents a one-line "scan clean — install?" request. |
 | A vague/ambiguous topic (e.g. `"find me a database skill"`) | Asks what exactly is being searched for before running any search — never guesses and reports "nothing found" on the wrong topic. |
-| `"Yes, install"` (the one approval) | Runs `npx skills add <owner/repo> --skill <skill-name>` (no `-g`, no `-y`) for an ecosystem match, or moves the quarantined copy into `.agents/skills/<name>/`; verifies the file actually landed, records it in `skills-lock.json`, then runs the target template's generator script and updates its map-doc. |
+| `"Yes, install"` (the one approval) | Runs `npx skills add <owner/repo> --skill <skill-name>` (no `-g`, no `-y`) for an ecosystem match, or moves the quarantined copy into `.agents/skills/<name>/`; verifies the file actually landed (an `npx skills` install records itself in that repo's `skills-lock.json`; that file is written by the CLI, never by hand — a quarantine move is recorded in the skill's own header comment and a `CHANGELOG.md` line instead), then runs the target template's generator script and updates its map-doc. |
 | `"Yıkıcı mod: <topic>"` / `"build me the best possible <topic> skill"` | Confirms scope, then harvests the top 20-30 candidates from multiple sources, quarantine-scans all, gap-analyzes them against each other, and consolidates the best of everything into ONE new skill — single install approval at the end, full provenance recorded. |
 | Nothing matches anywhere in the search order (all query variants, all resource types) | States that explicitly with the evidence shown, falls back to `rad-web-scraping` for domain research, then writes the capability from that material — verifying it by actually running it. |
 
@@ -301,8 +301,10 @@ right before a candidate goes live:
    data to external URLs, and obfuscated/suspicious commands.
 3. **Clean → one-line install request.** Present a single compact line:
    what it is, where it came from, quality signal, and "scan clean —
-   install?". On yes: move it live, record it in `skills-lock.json`
-   (source, path, install date), run the target's generator script,
+   install?". On yes: move it live, record its source, path and install
+   date in the skill's own header comment and a `CHANGELOG.md` line (an
+   `npx skills` install writes `skills-lock.json` itself; never hand-edit
+   that file), run the target's generator script,
    update its map-doc, and empty the quarantine copy.
 4. **Suspicious → stop.** Leave it in quarantine (or delete it if
    clearly malicious), show the user the exact suspicious content, and
@@ -340,7 +342,8 @@ field:
    separate upstream skills — Yıkıcı mode is that policy, scaled up and
    made deliberate.
 6. **Provenance + the one approval:** record every consumed source in
-   `skills-lock.json` and in the new skill's own header comment
+   the new skill's own header comment and a `CHANGELOG.md` line (not in
+   `skills-lock.json`, which only the `npx skills` CLI writes)
    (upstream names + repos), present the harvest summary (full candidate
    list, what was taken from each) with the single install request, then
    delete the quarantined copies once approved.

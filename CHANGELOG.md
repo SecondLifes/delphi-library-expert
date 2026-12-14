@@ -26,6 +26,46 @@ that break something else in the kit.
 
 ## [Unreleased]
 
+<!-- 2026-11-21, AGENTS.md under Codex's 32 KiB limit -->
+
+### Changed
+
+- **`AGENTS.md` cut from 33 645 to 27 334 bytes.** Codex reads `AGENTS.md` (plus the user's global
+  `~/.codex/AGENTS.md`) only up to `project_doc_max_bytes`, 32 KiB by default, so the end of the file was never
+  loaded. No rule was dropped: the SQL Server and PostgreSQL sections became one table of non-negotiables pointing at
+  `.agents/rules/{mssql,postgresql}-patterns.md` (points those rules lack, `READ_COMMITTED_SNAPSHOT`, `SAVEPOINT` and
+  full-text search, stay in the table); SOLID became a five-row table pointing at `solid-patterns.md` and the
+  `delphi-patterns` skill's examples; the VCL, DevExpress and TMS/FastReport component prefix tables moved to
+  `.agents/rules/delphi-conventions.md` ("Component Name Prefixes"); naming examples, the bad halves of two Clean
+  Code examples and the skills paragraph of "AI Context Policy" were shortened.
+
+<!-- 2026-11-20, Claude Code and Codex only -->
+
+### Removed
+
+Owner decision (2026-11-20): only Claude Code and Codex are supported; every other AI tool's files are gone.
+
+- `.cursor/rules/*.mdc` (15 files: `analysis-output`, `delphi-conventions`, `design-patterns`, `kit-settings`,
+  `library-packaging`, `local-machine-registry`, `memory-exceptions`, `mssql-patterns`, `performance-patterns`,
+  `postgresql-patterns`, `refactoring`, `solid-patterns`, `sync-workflow`, `tdd-patterns`, `threading-patterns`) —
+  generated Cursor rule copies.
+- `.cursorignore` — Cursor indexing exclusions; protected nothing for Codex or Claude Code.
+- `GEMINI.md`, `.gemini/rules/project-rules.md` — Gemini/Antigravity entry point and summary.
+- `.github/copilot-instructions.md` — Copilot pre-prompt.
+- `.kiro/steering/frameworks.md`, `product.md`, `structure.md`, `tech.md` — Kiro steering docs.
+
+### Changed
+
+- `tools/generate-ai-configs.ps1` no longer writes `.cursor/rules`; its only targets are `.claude/rules`,
+  `.claude/commands` and the `.claude/skills` links. `tools/verify-kit.ps1` lost its Cursor rule-extension check.
+- `sync-workflow.md`, `analysis-output.md`, `AGENTS.md` (header and "AI Context Policy" table), `.claude/CLAUDE.md`,
+  both READMEs, both `CONTRIBUTING` files, `docs/ai-ignore-strategy.md`, `docs/proje-haritasi.md`, the
+  `rad-prompt-studio` analysis prompt and the `rad-repo-scaffold` skill (`SKILL.md` description,
+  `references/structure-catalog.md`) now describe exactly two tools. Where Codex reads was checked against the
+  official docs (learn.chatgpt.com, openai/codex rust-v0.165.0): `AGENTS.md` from the Git root down to the working
+  directory, skills from `.agents/skills/`; there is no repo-level ignore file (`deny_read` lives only in user/admin
+  config). `structure-catalog.md` also no longer claims Claude Code reads `.agents/skills/` natively.
+
 ### Added
 
 - `.agents/skills/rad-code-fix/` — bundled copy of the workspace's own

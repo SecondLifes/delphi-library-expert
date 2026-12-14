@@ -35,9 +35,9 @@ Delphi'nin isimlendirme, hata yönetimi ve mimari kuralları için
 
 Var olan bir şeyi düzeltmek yerine yeni bir yetenek eklemek için:
 
-1. **Kural** → `.agents/rules/konunuz.md`, ardından `.claude/rules/` ve `.cursor/rules/`'u yeniden üretmek için `pwsh tools/generate-ai-configs.ps1` çalıştırın — bu iki klasörü doğrudan elle düzenlemeyin, değişikliğiniz bir sonraki çalıştırmada üzerine yazılır.
-2. **Skill** → `.agents/skills/framework-adiniz/SKILL.md` (tek kopya, her destekli araç tarafından doğrudan okunur — çoğaltılacak içerik yok, ama Claude Code'un eşleşen `/framework-adiniz` komut sarmalayıcısını da alması için sonrasında `pwsh tools/generate-ai-configs.ps1` çalıştırın).
-3. **Referans** → `AGENTS.md`'de (framework/veritabanına özgüyse mevcut girdilerle tutarlı şekilde `.gemini/rules/project-rules.md`'de de) ve `docs/proje-haritasi.md`'de bahsedin.
+1. **Kural** → `.agents/rules/konunuz.md`, ardından `.claude/rules/`'u yeniden üretmek için `pwsh tools/generate-ai-configs.ps1` çalıştırın — bu klasörü doğrudan elle düzenlemeyin, değişikliğiniz bir sonraki çalıştırmada üzerine yazılır.
+2. **Skill** → `.agents/skills/framework-adiniz/SKILL.md` (tek kopya; Codex doğrudan okur, Claude Code `.claude/skills/` bağlantısıyla ulaşır — çoğaltılacak içerik yok, ama Claude Code'un eşleşen `/framework-adiniz` komut sarmalayıcısını da alması için sonrasında `pwsh tools/generate-ai-configs.ps1` çalıştırın).
+3. **Referans** → `AGENTS.md`'de ve `docs/proje-haritasi.md`'de bahsedin.
 
 ### Test Etme
 

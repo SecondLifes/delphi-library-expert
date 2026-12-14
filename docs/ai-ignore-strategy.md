@@ -10,8 +10,13 @@ The strategy is applied in three complementary layers:
 |-------|------|-------|
 | **Universal** | `.gitignore` | All tools; prevents tracking of binaries, build artifacts and sensitive files |
 | **IDE / Workspace** | `.vscode/settings.json` | `files.exclude` and `search.exclude` reduce noise in VS Code navigation and search |
-| **Cursor-specific** | `.cursorignore` | Prevents Cursor AI from indexing heavy/irrelevant paths |
-| **Instruction-based** | `AGENTS.md`, `.github/copilot-instructions.md` | Tells AI agents explicitly what context to use and what to skip |
+| **Instruction-based** | `AGENTS.md`, `.claude/CLAUDE.md` | Tells the two supported AI tools (Codex, Claude Code) explicitly what context to use and what to skip |
+
+Neither supported tool has a repo-level ignore file. Codex can deny reads only through
+`[permissions.filesystem] deny_read` in the user's `~/.codex/config.toml` or an admin's
+`requirements.toml`, outside the repo, and on native Windows that rule covers Codex's direct
+file tools but not reads made by a shell subprocess. `.cursorignore` was deleted on 2026-11-20
+together with Cursor support; it protected nothing for Codex or Claude Code.
 
 ## What to Exclude (all layers)
 
@@ -40,37 +45,29 @@ These files are essential for AI context and must always remain indexed and acce
 
 | File / Path | Reason |
 |-------------|--------|
-| `AGENTS.md` | Universal rules for all AI agents (Codex CLI, Antigravity, Copilot, Cursor, Kiro) |
+| `AGENTS.md` | Codex's project instructions (read from the Git root down to the working directory); also the shared summary Claude Code's `CLAUDE.md` restates |
 | `README.md` / `README.tr-TR.md` | Project overview and quick start |
 | `src/**/*` | Default AI-generated output location (see `AGENTS.md`'s "Working Directory") |
 | `examples/**/*.pas` | Good practice examples |
 | `docs/**/*.md` | Documentation |
-| `.agents/rules/**/*.md` | **Single source of truth** for per-topic rules — generates `.claude/rules` and `.cursor/rules` |
+| `.agents/rules/**/*.md` | **Single source of truth** for per-topic rules — generates `.claude/rules` |
 | `.agents/commands/**/*.md` | Single source of truth for slash-commands — generates `.claude/commands` |
-| `.agents/skills/**/SKILL.md` | Single source of truth for skills — content is never copied; Claude Code reaches it through generated links under `.claude/skills/` |
-| `.github/copilot-instructions.md` | Copilot pre-prompt |
+| `.agents/skills/**/SKILL.md` | Single source of truth for skills — content is never copied; Codex reads `.agents/skills/` directly, Claude Code reaches it through generated links under `.claude/skills/` |
 | `.claude/CLAUDE.md`, `.claude/rules/**/*.md` (generated), `.claude/commands/**/*.md` (generated) | Claude Code master prompt + generated rule/command copies |
-| `.cursor/rules/**/*.md` (generated) | Cursor rules |
-| `.gemini/rules/project-rules.md` | Gemini/Antigravity summary (hand-authored, same role as `AGENTS.md`) |
-| `.kiro/steering/**/*.md` | Kiro steering docs |
 
-> **Note:** `.claude/rules`, `.cursor/rules` and `.claude/commands` are **generated** from `.agents/rules` and `.agents/commands` by `tools/generate-ai-configs.ps1` — never hand-edit them directly, and never exclude `.agents/` itself from indexing. See `.agents/rules/sync-workflow.md` for the full architecture. A given AI session should only load the rule set matching the tool it runs as — see `AGENTS.md`'s "AI Context Policy" for the per-tool table.
+> **Note:** `.claude/rules`, `.claude/commands` and the `.claude/skills` links are all **generated** from `.agents/` by `tools/generate-ai-configs.ps1` — never hand-edit them directly, and never exclude `.agents/` itself from indexing. `.claude/skills/` is additionally gitignored: it holds machine-local junctions/symlinks, not content. See `.agents/rules/sync-workflow.md` for the full architecture. A given AI session should only load the rule set matching the tool it runs as — see `AGENTS.md`'s "AI Context Policy" for the per-tool table.
 
 ## Tool-Specific Support Matrix
 
 | AI Tool | Dedicated Ignore File | Behavior |
 |---------|----------------------|----------|
-| **Cursor** | `.cursorignore` | Explicit ignore for indexing and context |
 | **Claude Code** | N/A | Uses rules/instructions; respects `.gitignore` and workspace excludes |
-| **GitHub Copilot** | N/A | Follows `files.exclude`, `search.exclude`, `.gitignore` and instruction files |
-| **Gemini / Antigravity** | N/A | Follows workspace structure and `.gitignore` |
-| **Kiro** | N/A | Follows workspace structure and `.gitignore` |
+| **Codex** | N/A | No repo-level ignore file. Reads can be denied only with `[permissions.filesystem] deny_read` in `~/.codex/config.toml` or a managed `requirements.toml`; on native Windows that does not cover shell subprocess reads (learn.chatgpt.com, Codex managed configuration and permissions, checked 2026-11-20) |
 
 ## Maintenance Checklist
 
 When adding new modules or subprojects:
 
 - [ ] Verify build output folders are covered by `.gitignore`
-- [ ] Verify `.cursorignore` includes any new heavy/binary paths
 - [ ] Verify essential instruction files are NOT excluded
 - [ ] Verify `.vscode/settings.json` excludes are up to date

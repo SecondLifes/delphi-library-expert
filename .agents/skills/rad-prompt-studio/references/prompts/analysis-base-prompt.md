@@ -74,9 +74,8 @@ user's request explicitly asks for full-folder traversal instead:
   scripts, not instruction content), and project meta (`README*`,
   `LICENSE`, `CONTRIBUTING*`, `SECURITY*`, `CODE_OF_CONDUCT*`,
   `ACKNOWLEDGMENTS*`).
-- **Generated per-tool mirrors** (`.cursor/rules/`,
-  `.gemini/rules/project-rules.md`, `.github/copilot-instructions.md`,
-  `.kiro/steering/`) are copies of `.agents/` content per
+- **Generated mirrors** (`.claude/rules/`, `.claude/commands/`) are
+  copies of `.agents/` content per
   `sync-workflow.md` — open them only to check for drift against the
   canonical `.agents/` source, never analyze their content as if it were
   original.
@@ -435,10 +434,11 @@ Every finding in `CRITICAL` / `BUG` / `ERROR` / `MISSING` / `WARNING` /
 ## Process
 
 1. **Locate and reproduce.** For every candidate finding, locate the exact
-   file/line/command it concerns and reproduce it yourself. Statik okuma
-   ile yetinmeyin, terminal veya araç (MCP) kullanarak iddiayı çalıştırın
-   ve teyit edin. Never verify by re-reading a source analysis's own
-   quoted excerpt; the excerpt is not the source.
+   file/line/command it concerns and reproduce it yourself. Reading the
+   file is not reproducing the finding: run the command, execute the
+   query, load the config — use the terminal or an MCP tool and confirm
+   the claim against what actually happens. Never verify by re-reading a
+   source analysis's own quoted excerpt; the excerpt is not the source.
 2. **Verify against reality.** Classify: `VERIFIED` (matches observed
    reality), `PARTIALLY_VERIFIED` (a real issue exists but severity/
    location/description is off in a stated way), or — if the claim

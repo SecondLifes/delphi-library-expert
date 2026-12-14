@@ -86,9 +86,11 @@ adopted, and only once an approved change list exists.
       to commits all go live when the *user* pushes; issue creation via
       `gh` is the one step that touches GitHub directly, and it only
       happens for findings the user already approved fixing.
-   6. **Retention** — once a target's fixes are committed, delete its
-      report files per `analysis-output.md`'s Retention rule; git
-      history + issues + CHANGELOG are the permanent record.
+   6. **Retention** — once every finding of the target is closed (fixed,
+      or rejected/deferred by the owner and recorded in the edit report)
+      and the fixes are committed, delete its report files per
+      `analysis-output.md`'s Retention rule; git history + issues +
+      CHANGELOG are the permanent record. A partial fix keeps every report.
    If the repo has no GitHub remote or `gh` isn't authenticated, skip
    the issue step, note that in each commit body, and continue —
    the workflow degrades gracefully, it never blocks the fix.

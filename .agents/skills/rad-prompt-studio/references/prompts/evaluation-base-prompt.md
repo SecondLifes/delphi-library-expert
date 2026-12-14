@@ -28,10 +28,17 @@ own output goes, see `.agents/rules/analysis-output.md`.
 
 ## Determining the target (standalone entry only — skip if Edit mode already picked one)
 
+In this section "the report location" is the folder
+`.agents/rules/analysis-output.md` resolves: the `.rad` hub's
+`analysis\{repo}\` by default, the repo-local `analysis/result/` only as its
+fallback.
+
 1. **A specific target is named** ("değerlendir: python",
-   "evaluate the findings for image-prompts.md") → evaluate
-   `analysis/result/{target_name}/`'s existing analyses for that target.
-2. **No target named** → scan `analysis/result/` for target folders that
+   "evaluate the findings for image-prompts.md") → evaluate the existing
+   analyses in `{report location}/{target_name}/`. **A report named by
+   path** (another AI's file, e.g. a kit's `analysis/system/codex_v1.md`) is
+   evaluated where it is; nothing is copied first.
+2. **No target named** → scan the report location for target folders that
    actually contain analysis files (`{ai_name}_v{n}.md` or
    `synthesis_{ai_name}_v{n}.md` — not just an `evaluation_*.md` or
    `edit_*.md` sitting there alone with nothing to evaluate). Present the
@@ -40,7 +47,7 @@ own output goes, see `.agents/rules/analysis-output.md`.
    never auto-evaluate everything found, and **"tümü"/"all" means every
    target in *this* list**, never an implicit expansion into a full
    workspace review.
-3. **`analysis/result/` has no target folders with anything to evaluate**
+3. **The report location has no target folders with anything to evaluate**
    → say so plainly and ask what to analyze first (there is nothing yet
    to evaluate) — don't silently do nothing, and don't invent findings to
    have something to report.
@@ -156,7 +163,7 @@ One entry per prior finding evaluated:
 ## Output
 
 Write the evaluation to
-`analysis/result/{target_name}/evaluation_{ai_name}_v{n}.md` — see
+`{report location}/{target_name}/evaluation_{ai_name}_v{n}.md` — see
 `.agents/rules/analysis-output.md` for the full naming convention this
 extends. This file is itself a prior artifact next time the same target
 is evaluated again — don't let a later evaluation skip re-deriving its own

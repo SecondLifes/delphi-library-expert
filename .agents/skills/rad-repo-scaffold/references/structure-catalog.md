@@ -17,8 +17,8 @@ Use this as a selection guide, not a checklist.
 ## Shared AI
 
 - `AGENTS.md`: repository-wide shared agent instructions; prefer as the canonical entry point.
-- `.agents/skills/`: repository-scoped reusable skills — read as a fallback location natively by Claude Code, Cursor, Codex CLI, Copilot and Gemini/Antigravity (Agent Skills open standard); no per-tool copy needed.
-- `.agents/rules/`, `.agents/commands/`: per-topic rules and slash-commands, when a project needs more granularity than a single `AGENTS.md`. Not yet a native fallback location like `.agents/skills/` — tools that support glob-scoped rules (Claude Code, Cursor) need a small generator script to copy these into their own folder; keep the generator next to them (e.g. `tools/generate-ai-configs.ps1`) rather than hand-duplicating.
+- `.agents/skills/`: repository-scoped reusable skills (Agent Skills open standard). Codex reads it directly, in every directory from the working directory up to the repo root. Claude Code does **not** read it: it discovers skills only under `.claude/skills/`, so a generator links each skill folder there (`.claude/skills/<name>` → `.agents/skills/<name>`); the content itself is never copied.
+- `.agents/rules/`, `.agents/commands/`: per-topic rules and slash-commands, when a project needs more granularity than a single `AGENTS.md`. Neither supported tool reads these natively — Claude Code, which supports glob-scoped rules, needs a small generator script to copy them into `.claude/rules/` and `.claude/commands/`; keep the generator next to them (e.g. `tools/generate-ai-configs.ps1`) rather than hand-duplicating.
 - `.prompts/`: multiple maintained reusable prompts.
 - `.instructions/`: composable instruction fragments across scopes or tools.
 - `.memory/`: only when a defined process reads and maintains durable memory — see [memory-pattern.md](memory-pattern.md) for the recommended shape.
@@ -27,7 +27,7 @@ Use this as a selection guide, not a checklist.
 
 ## Tool-specific AI
 
-Create only for selected or already-used tools: `.claude/`/`CLAUDE.md`, `.cursor/`/`CURSOR.md`, `.cline/`, `.roo/`, or `GEMINI.md`. Codex CLI reads `AGENTS.md` directly and needs no dedicated folder. Keep shared rules canonical and adapters concise.
+This workspace supports two tools: Claude Code gets `.claude/` (`CLAUDE.md`, generated rules/commands, skill links); Codex reads `AGENTS.md` and `.agents/skills/` directly and needs no dedicated folder. Adapters for other tools (Cursor, Copilot, Gemini/Antigravity, Kiro, Cline, Roo) are not created — that support was removed on 2026-11-20. Keep shared rules canonical and adapters concise.
 
 ## Delivery and configuration
 

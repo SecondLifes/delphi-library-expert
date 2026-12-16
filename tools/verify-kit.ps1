@@ -226,7 +226,9 @@ $placeholderHits = @(
             # This script is excluded because it necessarily contains the
             # literal marker it searches for.
             $rel -notlike '.specify/*' -and $rel -notlike '.git/*' -and
-            $rel -notlike '.claude/skills/*' -and $rel -ne 'tools/verify-kit.ps1'
+            $rel -notlike '.claude/skills/*' -and $rel -ne 'tools/verify-kit.ps1' -and
+            # History and analysis reports quote the marker; they are not shipped placeholders.
+            $rel -ne 'CHANGELOG.md' -and $rel -notlike 'docs/*-analysis.md'
         } |
         # -SimpleMatch treats the pattern as literal text, so the regex-escaped
         # '\[FILL IN' it was first written with searched for an actual backslash

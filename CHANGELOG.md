@@ -26,6 +26,8 @@ that break something else in the kit.
 
 ## [Unreleased]
 
+- Added Antigravity CLI support: every `.agents/rules/*.md` now declares a `trigger` (replacing `alwaysApply`; `globs` is a comma-separated string).
+
 <!-- 2026-11-21, AGENTS.md under Codex's 32 KiB limit -->
 
 ### Changed

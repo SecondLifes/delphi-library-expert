@@ -144,7 +144,6 @@ Bu klasörlerin çoğu **üretilmiş** (generated) içerik barındırır — kay
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `register.bat` | Bu kiti makine-geneli `.rad` registry'sine kaydeder — kendi kayıt mantığını taşımaz, sadece hub kökündeki symlink üzerinden workspace'in kendi `rad.ps1`'ini `-Action Register` ile çağırır. Hub kurulu değilse sadece "Hub kurulu değil." der, durur. `-Name` ile farklı ad, `-Unregister` ile kayıt silme. Kit taşınınca/yeniden klonlanınca tekrar çalıştırılmalı. |
 | `verify-kit.ps1` | Mekanik tutarlılık kapısı; CI'ın çalıştırdığı script'in aynısı, yerelde de `pwsh tools/verify-kit.ps1` ile çalışır. Kontroller: generator drift, `.claude/skills/` her skill için giriş taşıyor mu, her `SKILL.md`'nin frontmatter'ı geçerli mi, kalan `[FILL IN` var mı, README'nin gömdüğü görseller diskte var mı, `LICENSE` duruyor mu. |
 | `.github/workflows/verify.yml` | CI: her push ve PR'da kit doğrulama script'ini çalıştırır (ubuntu-latest, ön-yüklü PowerShell 7). Kontrollerin kendisi script'te, burada değil — tek uygulama, iki çağıran. |
 | `generate-ai-configs.ps1` | `.agents/rules` ve `.agents/commands`'ı `.claude/rules` ve `.claude/commands`'a kopyalar; her skill için `/<skill-adı>` komut sarmalayıcısı üretir. `.agents/` altında değişiklik sonrası çalıştırılması **zorunludur** (bkz. `sync-workflow.md`). |

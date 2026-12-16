@@ -108,11 +108,9 @@ target** (determine the owning repo with
   kit repo, drop the redundant target-name folder when the repo root
   itself is the target), and state the fallback in the report header.
 
-If a later Edit Mode pass needs to bump the parent workspace's submodule
-pointer after committing something inside the target's own repo (per
-`rad-template-builder`'s Maintenance Mode conventions), that is a
-separate, explicit step — writing the analysis result itself never
-requires it.
+Committing something inside the target's own repo (per
+`rad-template-builder`'s Maintenance Mode conventions) is a separate,
+explicit step — writing the analysis result itself never requires it.
 
 ### System Analysis mode
 

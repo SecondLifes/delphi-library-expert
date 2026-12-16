@@ -26,6 +26,9 @@ that break something else in the kit.
 
 ## [Unreleased]
 
+- **Removed `tools/register.bat`.** Kits are no longer registered: a folder under the hub's `kits_root` with
+  `AGENTS.md` and `settings.json` is a kit. `local-machine-registry.md` updated to match.
+
 - Added Antigravity CLI support: every `.agents/rules/*.md` now declares a `trigger` (replacing `alwaysApply`; `globs` is a comma-separated string).
 
 <!-- 2026-11-21, AGENTS.md under Codex's 32 KiB limit -->

@@ -56,8 +56,7 @@ adopted, and only once an approved change list exists.
      (see that skill), run as part of the same edit, not deferred to
      someday.
    - Kit-side copies live in separate git repos — commit the kit-side
-     change in the kit's own repo (and note that the parent's submodule
-     pointer needs bumping) rather than leaving the kit dirty.
+     change in the kit's own repo rather than leaving the kit dirty.
 7. **Fix publication workflow (git repos with a GitHub remote).** The AI
    applying the fixes owns the whole publication trail itself — helper
    scripts like a kit's `update.bat` are manual conveniences for humans,

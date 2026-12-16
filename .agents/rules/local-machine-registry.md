@@ -9,12 +9,12 @@ One root, `%ProgramData%\rad` (Windows) / `/usr/local/share/rad`. Outside
 every repo, never committed, never published. Holds a single
 `settings.json`, `skills\` (the categorized link farm), and a handful of
 convenience links (`rad.ps1`, `workspace`, `tools`, `rules`, `prompts`,
-`analysis`, `spec-kits\`) — every one of them a **live link**, never a
+`analysis`, `kits\`) — every one of them a **live link**, never a
 copy, into the registered workspace's own files. Nothing under the hub
 root is a primary source; the workspace is.
 
 **One JSON file, not two.** An earlier design split machine-wide facts
-(which workspace, which kits) and personal settings into
+(which workspace, where the kits are) and personal settings into
 `registry.json` + `settings.json`. There was no real reason for the
 split — `settings.json` alone now holds both.
 
@@ -40,17 +40,12 @@ have been there.
 
 ```json
 {
-  "schema_version": 3,
-  "updated": "2026-07-31 08:16",
+  "schema_version": 4,
+  "updated": "2026-12-17 08:16",
   "updated_by": "user@MACHINE",
   "root": "E:\\...\\AI-Spec-Kits-Maker",
-  "last_bootstrap": { "date": "...", "machine": "..." },
-  "kits": {
-    "erp-muhasebe-temel": {
-      "path": "E:\\...\\spec-kits\\erp-muhasebe-temel",
-      "registered_at": "...", "registered_by": "...", "machine": "..."
-    }
-  }
+  "kits_root": "E:\\...\\kits",
+  "last_bootstrap": { "date": "...", "machine": "..." }
 }
 ```
 
@@ -60,12 +55,13 @@ have been there.
   analysis`, `root\.claude\skills` or `root\.agents\skills`) — there is no
   separate `shared` block duplicating them, because a duplicate is just
   another thing that can drift.
-- **`kits`** — one entry per registered kit, keyed by its registry name
-  (never the literal folder name of the workspace or the kits folder —
-  those can be renamed; the registry key must not silently go stale when
-  they are).
+- **`kits_root`** — the folder that holds the kits. There is no per-kit
+  registry: every folder directly under it that has both `AGENTS.md` and
+  `settings.json` is a kit, named by its folder. The hub's `kits\` link
+  points at it — reach kits through `%ProgramData%\rad\kits\<name>\` and
+  never write the disk path into a kit's files.
 - Any other top-level key is personal/opaque machine state (see "Stack
-  keys" below) — coexists with `root`/`kits` in the same file without
+  keys" below) — coexists with `root`/`kits_root` in the same file without
   conflict.
 
 **This file is authoritative; the convenience links under the hub root are
@@ -74,7 +70,7 @@ a cosmetic problem, never a reason to report a kit as unavailable — check
 `settings.json` before concluding anything.
 
 Writes are serialized by a lock file and committed by temp-file rename, so
-concurrent registrations cannot corrupt or silently overwrite each other.
+concurrent runs cannot corrupt or silently overwrite each other.
 Never hand-edit `settings.json`; run the scripts.
 
 ## Shared rules — read them, they are not optional
@@ -101,8 +97,8 @@ kit's own file, at its own repo root — a different file from the hub's
 ]
 ```
 
-Resolve `kit` → the hub's `settings.json` → `kits.<name>.path`, then read
-the listed paths under it. Full procedure, failure handling and the
+Resolve `kit` → `%ProgramData%\rad\kits\<name>\`, then read the listed
+paths under it. Full procedure, failure handling and the
 copy-vs-reference decision table: the workspace's
 `share\rules\cross-kit-reference.md`.
 
@@ -110,24 +106,12 @@ copy-vs-reference decision table: the workspace's
 name goes in this kit's own `settings.json`; the path lives only in the
 hub's `settings.json`.
 
-## Registering this kit
+## How a kit is found
 
-This kit carries no registration logic of its own — it only knows how to
-find and call the workspace's own script, through the hub root's symlink:
-
-```batch
-tools\register.bat                    :: register under this folder's own name
-tools\register.bat -Name my-kit       :: register under an explicit name
-tools\register.bat -Unregister        :: remove the entry
-```
-
-`register.bat` checks for `%ProgramData%\rad\rad.ps1` first — if the hub
-isn't installed on this machine, it says so plainly (`Hub kurulu değil.`)
-and stops; it never tries to register anywhere else.
-
-Re-run it after moving or re-cloning the kit — a registration pointing at
-a path that no longer exists is reported as `STALE REGISTRATION` by
-`rad.ps1 -Action Verify`.
+A kit is not registered anywhere. Being a folder under `kits_root` with
+`AGENTS.md` and `settings.json` is enough. On a new machine
+`pwsh tools/rad.ps1 -Action Clone` (in the workspace) fetches every GitHub
+repo tagged `rad-kit`, so a published kit must carry that topic.
 
 ## Stack keys in the hub's `settings.json`
 
@@ -169,20 +153,13 @@ never meant to be committed.
    recursing). A recursive delete pushed through a link destroys real
    repo files.
 2. **No destructive git through a link.** A git command run inside
-   `.rad\spec-kits\<kit>` operates on the real repo — there is no sandbox
+   `.rad\kits\<kit>` operates on the real repo — there is no sandbox
    copy. Know which repo you are really in.
-3. **Repair = rebuild — but only for links, not for `settings.json`
-   itself.** Broken or suspect links are never fixed by hand:
-   `-Action Install` (idempotent), or `Clean` then `Install`. Every link
-   under the hub root resolves back to a git-tracked repo or the
-   workspace's own `share\` folder, so losing the links alone costs
-   nothing. `settings.json` itself is different: `-Action Install` only
-   ever sets `root`/`last_bootstrap` and preserves whatever `kits` and
-   personal keys already exist — it does **not** rediscover or
-   re-register kits on its own. If `settings.json` is deleted (not just
-   the links), every kit's registration is gone until each one re-runs
-   its own `tools\register.bat`, and any personal top-level keys (stack
-   install paths, etc.) are gone for good unless you'd written them down
-   elsewhere. Treat `settings.json` itself, not the links around it, as
-   the one thing in the hub root actually worth being careful with.
+3. **Repair = rebuild.** Broken or suspect links are never fixed by hand:
+   `-Action Install` (idempotent), or `Clean` then `Install`. Install sets
+   `root`, `kits_root` and `last_bootstrap` and preserves every personal
+   key. If `settings.json` itself is deleted, Install rebuilds `root` and
+   the default `kits_root`, but a custom `kits_root` must be passed again
+   (`-KitsRoot`) and personal keys (stack install paths, etc.) are gone for
+   good unless written down elsewhere.
 4. **`-Action Push` is user-invoked.** AIs commit; the user publishes.

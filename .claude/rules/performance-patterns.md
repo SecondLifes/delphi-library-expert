@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "Performance standards — measure-first optimization, TStopwatch/profilers, data-structure selection, batching, UI responsiveness"
-globs: ["**/*.pas"]
-alwaysApply: false
+globs: "**/*.pas"
 ---
 
 # Performance — Rules

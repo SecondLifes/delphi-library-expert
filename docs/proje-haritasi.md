@@ -6,7 +6,7 @@
 
 ## Bu kit nedir, ne değildir
 
-**Nedir:** Delphi 13.x (Florence) ile **yeniden kullanılabilir kütüphane ve VCL bileşeni** geliştiren iki AI aracına (Claude Code ve Codex) verilen bir **davranış/kural şablonu**dur — VCL bileşen mimarisi, paketleme/SemVer/lisans, SOLID, Clean Code, bellek yönetimi, veritabanı-özel (MSSQL/PostgreSQL, FireDAC/UniDAC), ticari paket (DevExpress/TMS/FastReport) ve threading kuralları içerir. Cursor, Copilot, Gemini/Antigravity ve Kiro desteği 2026-11-20'de kaldırıldı.
+**Nedir:** Delphi 13.x (Florence) ile **yeniden kullanılabilir kütüphane ve VCL bileşeni** geliştiren üç AI aracına (Claude Code, Codex ve Antigravity CLI) verilen bir **davranış/kural şablonu**dur — VCL bileşen mimarisi, paketleme/SemVer/lisans, SOLID, Clean Code, bellek yönetimi, veritabanı-özel (MSSQL/PostgreSQL, FireDAC/UniDAC), ticari paket (DevExpress/TMS/FastReport) ve threading kuralları içerir. Cursor, Copilot ve Kiro desteği 2026-11-20'de kaldırıldı.
 
 **Ne değildir:**
 - Çalıştırılabilir bir Delphi kütüphanesi/framework'ü değildir — herhangi bir gerçek projeye bağımlılığı yoktur, tamamen bağımsız ve genel amaçlı bir şablondur.

@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "Delphi code refactoring — techniques to improve readability, remove code smells and apply patterns without changing behavior"
-globs: ["**/*.pas"]
-alwaysApply: false
+globs: "**/*.pas"
 ---
 
 # Delphi Code Refactoring — Rules

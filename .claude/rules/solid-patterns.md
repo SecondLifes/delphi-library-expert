@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "SOLID Patterns and Design Patterns for Delphi — Repository, Service, Factory, Strategy"
-globs: ["**/*.pas"]
-alwaysApply: false
+globs: "**/*.pas"
 ---
 
 # SOLID Patterns — Rules

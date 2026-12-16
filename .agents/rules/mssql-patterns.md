@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "Microsoft SQL Server Standards — FireDAC connection, OUTPUT/IDENTITY, MERGE upsert, paging, isolation, error mapping"
-globs: ["**/*.pas", "**/*.sql"]
-alwaysApply: false
+globs: "**/*.pas, **/*.sql"
 ---
 
 # MSSQL Database — Rules

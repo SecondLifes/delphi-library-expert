@@ -1,13 +1,17 @@
 ---
+trigger: always_on
 description: "How this repo's AI config is organized and kept in sync — read this before editing any rule, command or skill."
-alwaysApply: true
 ---
 
 # AI Config Source of Truth & Sync Workflow
 
-This repo supports two AI coding tools: Claude Code and Codex. (Cursor, GitHub
-Copilot, Gemini/Antigravity and Kiro were supported until 2026-11-20, when the
-workspace owner dropped them; their files were deleted.) To avoid maintaining
+This repo supports three AI coding tools: Claude Code, Codex and Antigravity CLI
+(`agy`). (Cursor, GitHub Copilot and Kiro were dropped on 2026-11-20.
+Antigravity was dropped with them and restored on 2026-12-16; it reads
+`AGENTS.md`, `.agents/rules/` and `.agents/skills/` directly, so nothing is
+generated for it, and there is no `GEMINI.md`.) Every `.agents/rules/*.md` file
+must start with frontmatter holding a `trigger` (`always_on`, `model_decision`
+or `glob`): Antigravity silently drops a rule without it. To avoid maintaining
 near-duplicate copies by hand, most content has a single canonical source under
 `.agents/`.
 

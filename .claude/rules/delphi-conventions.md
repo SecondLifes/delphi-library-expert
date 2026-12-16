@@ -1,7 +1,7 @@
 ---
+trigger: always_on
 description: "Delphi Object Pascal conventions — naming, style, formatting"
-globs: ["**/*.pas", "**/*.dpr", "**/*.dpk"]
-alwaysApply: true
+globs: "**/*.pas, **/*.dpr, **/*.dpk"
 ---
 
 # Delphi Conventions — Rules

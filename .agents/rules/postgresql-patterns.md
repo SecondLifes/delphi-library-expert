@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "PostgreSQL Database Standards — FireDAC connection, PL/pgSQL, UPSERT, JSONB, full-text search, transactions"
-globs: ["**/*.pas", "**/*.sql"]
-alwaysApply: false
+globs: "**/*.pas, **/*.sql"
 ---
 
 # PostgreSQL Database — Rules

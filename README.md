@@ -66,14 +66,15 @@ The **Delphi Library AI Spec-Kit** is not a code framework — it's a set of **b
 
 ## 🤖 Supported AI Tools
 
-This kit supports exactly two tools: Claude Code and Codex. (Cursor, GitHub Copilot,
-Gemini/Antigravity and Kiro files were removed on 2026-11-20.)
+This kit supports exactly three tools: Claude Code, Codex and Antigravity CLI. (Cursor,
+GitHub Copilot and Kiro files were removed on 2026-11-20.)
 
 | Tool | Configuration File | How It Works |
 |---|---|---|
 | **Claude Code** | `.claude/` (rules generated, skills shared) | Rules by context and skills in the terminal |
 | **Codex** | `AGENTS.md`, `.agents/skills/` | Reads both directly, no generated copy needed |
-| **Both** | `.agents/skills/*/SKILL.md` | Shared skills — Agent Skills open standard, one copy for both tools |
+| **Antigravity CLI** | `AGENTS.md`, `.agents/` | Reads both directly, no generated copy needed |
+| **All three** | `.agents/skills/*/SKILL.md` | Shared skills — Agent Skills open standard, one copy for all three tools |
 
 > Rules and commands have a single canonical source at `.agents/rules/` and
 > `.agents/commands/`; `.claude/rules` and `.claude/commands`
@@ -422,7 +423,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full process.
 
 ## 🗣️ AI Commands You Can Use
 
-Open **this kit itself** as the working folder in either supported AI CLI (Claude Code or Codex) — the commands below run locally, driven by the bundled `rad-prompt-studio` skill and this kit's own `AGENTS.md`:
+Open **this kit itself** as the working folder in any supported AI CLI (Claude Code, Codex or Antigravity CLI) — the commands below run locally, driven by the bundled `rad-prompt-studio` skill and this kit's own `AGENTS.md`:
 
 | You say | What happens |
 |---|---|

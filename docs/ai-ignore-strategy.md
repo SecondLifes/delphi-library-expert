@@ -10,9 +10,9 @@ The strategy is applied in three complementary layers:
 |-------|------|-------|
 | **Universal** | `.gitignore` | All tools; prevents tracking of binaries, build artifacts and sensitive files |
 | **IDE / Workspace** | `.vscode/settings.json` | `files.exclude` and `search.exclude` reduce noise in VS Code navigation and search |
-| **Instruction-based** | `AGENTS.md`, `.claude/CLAUDE.md` | Tells the two supported AI tools (Codex, Claude Code) explicitly what context to use and what to skip |
+| **Instruction-based** | `AGENTS.md`, `.claude/CLAUDE.md` | Tells the three supported AI tools (Claude Code, Codex, Antigravity CLI) explicitly what context to use and what to skip |
 
-Neither supported tool has a repo-level ignore file. Codex can deny reads only through
+Neither Codex nor Claude Code has a repo-level ignore file (Antigravity CLI was not checked). Codex can deny reads only through
 `[permissions.filesystem] deny_read` in the user's `~/.codex/config.toml` or an admin's
 `requirements.toml`, outside the repo, and on native Windows that rule covers Codex's direct
 file tools but not reads made by a shell subprocess. `.cursorignore` was deleted on 2026-11-20
@@ -63,6 +63,7 @@ These files are essential for AI context and must always remain indexed and acce
 |---------|----------------------|----------|
 | **Claude Code** | N/A | Uses rules/instructions; respects `.gitignore` and workspace excludes |
 | **Codex** | N/A | No repo-level ignore file. Reads can be denied only with `[permissions.filesystem] deny_read` in `~/.codex/config.toml` or a managed `requirements.toml`; on native Windows that does not cover shell subprocess reads (learn.chatgpt.com, Codex managed configuration and permissions, checked 2026-11-20) |
+| **Antigravity CLI** | `AGENTS.md`, `.agents/` | Reads both directly, no generated copy needed |
 
 ## Maintenance Checklist
 

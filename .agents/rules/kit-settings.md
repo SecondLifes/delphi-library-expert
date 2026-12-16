@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Kit Settings (`settings.json`) — Rules"
+---
+
 # Kit Settings (`settings.json`) — Rules
 
 Every kit ships a `settings.json` at its own root (next to `AGENTS.md`,

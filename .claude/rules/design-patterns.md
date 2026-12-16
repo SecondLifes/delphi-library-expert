@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "Design Patterns (GoF) in Delphi — Creational, Structural and Behavioral with Object Pascal"
-globs: ["**/*.pas"]
-alwaysApply: false
+globs: "**/*.pas"
 ---
 
 # Design Patterns GoF — Rules

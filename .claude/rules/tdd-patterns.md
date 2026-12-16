@@ -1,6 +1,7 @@
 ---
+trigger: glob
 description: Rigorous Test-Driven Development (TDD) with DUnitX, naming and dependency injection for isolation with fakes and mocks.
-globs: *Test*.pas, *.pas
+globs: "*Test*.pas, *.pas"
 ---
 
 # Delphi TDD and Unit Tests (DUnitX)

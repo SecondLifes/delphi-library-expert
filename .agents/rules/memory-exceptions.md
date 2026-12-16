@@ -1,6 +1,7 @@
 ---
+trigger: glob
 description: Best practices for memory management (try..finally), memory leaks and focused exception handling in Delphi
-globs: *.pas, *.dfm, *.fmx, *.dpr, *.dpk
+globs: "*.pas, *.dfm, *.fmx, *.dpr, *.dpk"
 ---
 
 # Memory Rules and Exceptions (Delphi)

@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "Analysis/Evaluation/Edit Output Convention"
+---
+
 # Analysis/Evaluation/Edit Output Convention
 
 The shared input-resolution and output-naming rule for the bundled

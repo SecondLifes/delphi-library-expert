@@ -66,14 +66,15 @@
 
 ## 🤖 Desteklenen AI Araçları
 
-Bu kit yalnız iki aracı destekler: Claude Code ve Codex. (Cursor, GitHub Copilot,
-Gemini/Antigravity ve Kiro dosyaları 2026-11-20'de kaldırıldı.)
+Bu kit yalnız üç aracı destekler: Claude Code, Codex ve Antigravity CLI. (Cursor,
+GitHub Copilot ve Kiro dosyaları 2026-11-20'de kaldırıldı.)
 
 | Araç | Yapılandırma Dosyası | Nasıl Çalışır |
 |---|---|---|
 | **Claude Code** | `.claude/` (kurallar üretilmiş, skill'ler paylaşımlı) | Bağlama göre kurallar, terminalde skill'ler |
 | **Codex** | `AGENTS.md`, `.agents/skills/` | İkisini de doğrudan okur, üretilmiş kopya gerekmez |
-| **İkisi de** | `.agents/skills/*/SKILL.md` | Paylaşımlı skill'ler — Agent Skills açık standardı, iki araç için tek kopya |
+| **Antigravity CLI** | `AGENTS.md`, `.agents/` | İkisini de doğrudan okur, üretilen kopya gerekmez |
+| **Üçü de** | `.agents/skills/*/SKILL.md` | Paylaşımlı skill'ler — Agent Skills açık standardı, üç araç için tek kopya |
 
 > Kurallar ve komutların tek kanonik kaynağı `.agents/rules/` ve
 > `.agents/commands/`'tır; `.claude/rules` ve `.claude/commands`
@@ -338,7 +339,7 @@ Tam süreç: [CONTRIBUTING.tr-TR.md](CONTRIBUTING.tr-TR.md).
 
 ## 🗣️ Kullanabileceğiniz AI Komutları
 
-**Bu kitin kendisini** desteklenen iki AI CLI'dan birinde (Claude Code ya da Codex) çalışma klasörü olarak açın — aşağıdaki komutlar, paketli `rad-prompt-studio` skill'i ve kitin kendi `AGENTS.md`'si tarafından yerel olarak yürütülür:
+**Bu kitin kendisini** desteklenen üç AI CLI'dan birinde (Claude Code, Codex ya da Antigravity CLI) çalışma klasörü olarak açın — aşağıdaki komutlar, paketli `rad-prompt-studio` skill'i ve kitin kendi `AGENTS.md`'si tarafından yerel olarak yürütülür:
 
 | Siz derseniz | Ne olur |
 |---|---|

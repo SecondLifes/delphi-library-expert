@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "Library packaging standards — runtime/design-time package split, SemVer, CHANGELOG discipline, open-source license compliance"
-globs: ["**/*.dpk", "**/*.dproj", "**/*.pas"]
-alwaysApply: false
+globs: "**/*.dpk, **/*.dproj, **/*.pas"
 ---
 
 # Library Packaging, Versioning & Licensing — Rules

@@ -1,7 +1,7 @@
 ---
+trigger: glob
 description: "Threading Patterns in Delphi — TThread, TTask, Synchronize/Queue, thread-safety, PPL, cancellation"
-globs: ["**/*.pas"]
-alwaysApply: false
+globs: "**/*.pas"
 ---
 
 # Threading & Multi-Threading — Rules

@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: "The `.rad` Hub — Single Machine-Wide Root, One JSON File, Live Reference"
+---
+
 # The `.rad` Hub — Single Machine-Wide Root, One JSON File, Live Reference
 
 One root, `%ProgramData%\rad` (Windows) / `/usr/local/share/rad`. Outside

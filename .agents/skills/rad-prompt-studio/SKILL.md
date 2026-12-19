@@ -133,6 +133,7 @@ Output lands at the resolved location above (hub by default) as `{ai_name}_v{n}.
 | `"Değerlendirme yap"` / `"Evaluate the findings"` (no target given) | Scans `analysis/result/` for target folders that actually have prior analyses and presents them as a numbered pick-list — same "no auto-evaluate everything" and "'tümü' means this list only" discipline as Analysis mode's pick-lists. |
 | `"Değerlendir: python"` / `"Evaluate the findings for image-prompts.md"` | Evaluates every prior analysis for that target against its current real content, using `evaluation-base-prompt.md` — grading `STILL_VALID`/`PARTIALLY_VALID`/`STALE`/`REFUTED`/`DUPLICATE`/`UNVERIFIABLE`, never merging them into one report. |
 | A target with no prior analyses yet | Runs `analysis-base-prompt.md` fresh instead — nothing to evaluate, so a first analysis becomes the basis for the next step. |
+| `"Çapraz AI ile değerlendir: X"` / `"Codex ve Gemini'ye de sor"` | In Claude Code with the `codex-helper` and `antigravity-helper` agents: asks both for independent analyses of X first, saves them as `codex_v{n}.md` / `antigravity_v{n}.md`, then evaluates them with the rest. Elsewhere it says the helpers aren't available and evaluates what exists. See `evaluation-base-prompt.md`'s "Cross-AI helper analyses". |
 | After the verdicts are shown | Presents a correction candidate list (every `STILL_VALID`/`PARTIALLY_VALID` finding) and **stops — waits for your explicit approval** before changing anything, exactly like Edit Mode's own approval gate. |
 | Approving a subset of the candidate list | Only the approved items are corrected via `edit-base-prompt.md` — the rest are left as open findings, not silently discarded or silently applied. |
 
@@ -233,6 +234,10 @@ found," it walks the user to a decision.
    the whole workspace" discipline as Analysis mode's pick-lists.
 2. **Evaluate every prior analysis for the chosen target(s)**, using
    `references/prompts/evaluation-base-prompt.md` — never ad hoc grading.
+   When cross-AI evaluation was asked for, or every prior analysis comes
+   from one AI, first run (or offer) that prompt's optional "Cross-AI
+   helper analyses" step; where the helper agents don't exist it is
+   skipped with a one-line note.
    If a chosen target actually has no prior analyses yet, run
    `references/prompts/analysis-base-prompt.md` fresh instead (there is
    nothing to evaluate) and use that as the basis for the next step.

@@ -52,6 +52,52 @@ fallback.
    to evaluate) — don't silently do nothing, and don't invent findings to
    have something to report.
 
+## Cross-AI helper analyses (optional, Claude Code only)
+
+Produces other AIs' independent analyses of the target on demand, instead
+of waiting for someone to run those AIs by hand and save their reports.
+
+**Available only when** the acting AI can delegate to both the
+`codex-helper` (OpenAI Codex CLI) and `antigravity-helper` (Antigravity
+CLI, a Gemini model) subagents: user-level, read-only Claude Code agent
+definitions that exist only on a machine where they were set up. When
+Codex or Antigravity runs this skill, or the agents are missing, there is
+no such step: say so in one line ("çapraz AI yardımcıları bu ortamda yok,
+atlandı") and continue. This step never blocks or delays an evaluation.
+
+**When it runs:**
+
+- The user asks for it ("çapraz AI ile değerlendir", "Codex ve Gemini'ye
+  de sor", "cross-AI evaluation").
+- Otherwise, when every prior analysis of the chosen target comes from a
+  single AI, offer it in one line before evaluating, and run it only on a
+  yes. Edit mode's automatic pre-check offers it the same way. Each run
+  takes minutes (measured: Codex ~3, Antigravity ~5.5 for one skill).
+
+**Steps:**
+
+1. Send both helpers the same brief, in parallel: produce an independent
+   analysis of the target following `references/prompts/analysis-base-prompt.md`
+   (its header, categories, finding format, Turkish summary and Coverage
+   Manifest), adopting this skill's lens files under `references/` as the
+   identity, and reading no existing report for this target (that prompt's
+   Golden Rule 4). Give absolute paths for the master prompt, the lens
+   files and the target, and the owning repo as the working directory.
+2. Save each answer verbatim in the report location as `codex_v{n}.md` and
+   `antigravity_v{n}.md`, `{n}` continuing that AI's own sequence for this
+   target. Add one line under its header:
+   `**Relayed by:** {acting ai_name} via {agent name}, {ISO date}`. Never
+   edit the helper's findings.
+3. A helper that fails (timeout, permission refused, empty answer) gets no
+   file. Name the failure in this evaluation's **Evaluated analyses**
+   header line and continue with what exists.
+4. Then evaluate as usual. Helper reports are prior analyses like any
+   other, graded under Golden Rules 2, 5 and 6 below: no extra trust and no
+   discount. An `antigravity_*` report's findings are static-review-based
+   (that helper runs without a shell), so none of them counts as an
+   executed check; re-count every count and path claim from a helper rather
+   than accepting it (a helper miscounted files in testing).
+
 ## Golden rules
 
 1. **Evaluate, don't merge.** Unlike reconciliation mode, the output here
@@ -132,7 +178,8 @@ One entry per prior finding evaluated:
 ## Process
 
 1. **Collect** every prior analysis file for the target under
-   `analysis/result/{target_name}/`.
+   `analysis/result/{target_name}/`, including any the Cross-AI helper
+   step above just produced.
 2. **Re-open the target's real current content** (not the prior analyses'
    excerpts) and check each finding against it, one at a time.
 3. **Classify** each into exactly one verdict above. A finding without a

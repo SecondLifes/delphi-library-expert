@@ -69,3 +69,16 @@ is freed too late. Free report objects in your own `finalization` (RadReports do
   Win32): the call then reads the property and discards it. Give them different names.
 - A method named `Copy` or `Delete` in a class hides `System.Copy`/`System.Delete` inside it: write `System.Copy`.
 - A `{ ... }` comment that contains `{key}` ends early: use `(* *)` for such text.
+
+## 11. A band prints as many rows as the *first* dataset has (hand-written `.fr3`)
+
+**Symptom.** A document with a header dataset (`Evrak`, one row) and a lines dataset (`Satırlar`) printed one line; with
+three header rows it printed three. Lists looked right only because their dataset was the first one.
+
+**Cause.** The band carried `DataSet=""` next to `DataSetName`. Loading resolves the empty reference with
+`FindDataSet(nil, '')`, and `TfrxReportDatasets.Find` compares the component `Name` as well as `UserName`: bridges
+created in code have an empty `Name`, so the first bridge matches. The band then iterates that dataset, while field
+expressions (`<Satırlar."ad">`) still read the lines dataset's *current* record (2027.1.0 `frxClass.pas`, `Find`).
+
+**Fix.** A generated or hand-written `.fr3` writes only `DataSetName` on bands, never `DataSet`. The FastReport designer
+does not write the empty attribute. Test a design with two datasets where the band's dataset is not the first one.

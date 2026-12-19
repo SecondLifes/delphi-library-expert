@@ -75,7 +75,7 @@ Skill'ler, rules'tan farklı olarak **otomatik yüklenmez** — AI, konuyla ilgi
 | `vcl-component-architecture` | ⭐ Kitin ana konusu: TComponent sahiplik/yaşam döngüsü, `Notification`/`FreeNotification`, streaming/DFM uyumluluğu, published property tasarımı, property/component editörleri, Register, runtime/design-time paket ayrımı. `references/` üç dosyalı: `component-lifecycle.md`, `streaming-and-properties.md`, `design-time-integration.md`. |
 | `mssql-database` | Microsoft SQL Server'ın FireDAC ile derinlemesine kullanımı — `references/` üç dosyalı (bağlantı/tipler, sorgu/şema, transaction/farklar); PostgreSQL↔MSSQL fark tablosu burada. |
 | `unidac-data-access` | Devart UniDAC (TUniConnection, provider unit'leri, SpecificOptions) — FireDAC alternatifi, yalnızca lisanslı projelerde; yeni bağımlılık olarak eklemek kullanıcı onayı gerektirir. |
-| `fastreport-vcl` | FastReport VCL raporlama — TfrxReport/TfrxDBDataSet bağlantısı, bant tasarımı, export'lar; veri şekillendirme SQL'de kalır, rapor script'i sunum-amaçlıdır. |
+| `fastreport-vcl` | FastReport VCL raporlama — TfrxReport/TfrxDBDataset bağlantısı ve köprü sırası, BCD para, sessiz çalıştırma, export'lar, script yetkisi, RadReports; `references/` kurulu 2027.1.0 kaynağından doğrulandı. |
 | `tms-vcl-ui` | TMS VCL UI Pack (TAdvStringGrid ailesi) — Aurelius (ORM) ve FlexCel (Excel) skill'lerinden ayrıdır, karıştırılmaz. |
 
 **`delphi-dev` eklentisinden seçici emilimle eklenenler (2026-07, 3 adet — kaynak: `adrianosantostreina/delphi-dev` MIT, bkz. ACKNOWLEDGMENTS ve `analysis/result/delphi-dev/synthesis_claude_v1.md`):**

@@ -26,6 +26,7 @@ that break something else in the kit.
 
 ## [Unreleased]
 
+- **FastReport VCL skill rewritten from the installed 2027.1.0 sources.** Added `.agents/skills/fastreport-vcl/references/api.md`, `references/pitfalls.md`, `references/radreports.md`; `SKILL.md` is now a short entry with rules and a checklist (same content as the ERPPlus and rad-library copies, own intro paragraph).
 - **Removed `tools/register.bat`.** Kits are no longer registered: a folder under the hub's `kits_root` with
   `AGENTS.md` and `settings.json` is a kit. `local-machine-registry.md` updated to match.
 
